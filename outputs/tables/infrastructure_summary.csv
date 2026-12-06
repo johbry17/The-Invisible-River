@@ -1,0 +1,8 @@
+layer,features,geometry_type,total_area_km2
+Combined Sewer System Area,1,MultiPolygon,48.55
+CSS Sewershed,162,Polygon,51.34
+MS4 Area,1,MultiPolygon,81.29
+MS4 Sewershed,556,Polygon,81.29
+MS4 Outfalls,587,Point,
+Storm Drains (DOEE),3177,Point,
+DOEE Best Management Practices (Green Infrastructure),58226,Point,

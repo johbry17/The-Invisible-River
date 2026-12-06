@@ -1,0 +1,19 @@
+watershed,flood_layer,watershed_area_km2,flood_area_km2,flood_pct
+Rock Creek,FEMA NFHL Floodplains 2023,39.41,104.907,266.2
+Anacostia River,FEMA NFHL Floodplains 2023,74.35,134.08,180.3
+Potomac River,FEMA NFHL Floodplains 2023,63.7,170.962,268.4
+Rock Creek,DOEE Integrated Flood Model 100-year,39.41,10.331,26.2
+Anacostia River,DOEE Integrated Flood Model 100-year,74.35,27.833,37.4
+Potomac River,DOEE Integrated Flood Model 100-year,63.7,13.758,21.6
+Rock Creek,Tidal Shoreline Flood Hazard,39.41,12.793,32.5
+Anacostia River,Tidal Shoreline Flood Hazard,74.35,12.793,17.2
+Potomac River,Tidal Shoreline Flood Hazard,63.7,22.341,35.1
+Rock Creek,Hurricane Storm Surge,39.41,7.212,18.3
+Anacostia River,Hurricane Storm Surge,74.35,12.164,16.4
+Potomac River,Hurricane Storm Surge,63.7,15.289,24.0
+Rock Creek,CRS Special Flood Hazard Areas,39.41,0.065,0.2
+Anacostia River,CRS Special Flood Hazard Areas,74.35,1.467,2.0
+Potomac River,CRS Special Flood Hazard Areas,63.7,1.606,2.5
+Rock Creek,FEMA NFHL Floodplains 2016,39.41,132.094,335.2
+Anacostia River,FEMA NFHL Floodplains 2016,74.35,135.836,182.7
+Potomac River,FEMA NFHL Floodplains 2016,63.7,172.906,271.4

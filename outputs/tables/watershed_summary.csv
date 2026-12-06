@@ -1,0 +1,198 @@
+source,id,name,area_km2,level
+DOEE DC Watersheds,Rock Creek,Rock Creek,39.41,Major watershed
+DOEE DC Watersheds,Anacostia River,Anacostia River,74.35,Major watershed
+DOEE DC Watersheds,Potomac River,Potomac River,63.7,Major watershed
+DOEE Subwatersheds,1,Fenwick Branch,0.894,TMDL analysis unit
+DOEE Subwatersheds,2,Portal Branch,0.289,TMDL analysis unit
+DOEE Subwatersheds,3,Rock Creek,0.154,TMDL analysis unit
+DOEE Subwatersheds,4,Rock Creek,4.0,TMDL analysis unit
+DOEE Subwatersheds,5,Luzon Branch,2.604,TMDL analysis unit
+DOEE Subwatersheds,6,Rock Creek,0.398,TMDL analysis unit
+DOEE Subwatersheds,7,Rock Creek,0.018,TMDL analysis unit
+DOEE Subwatersheds,8,Rock Creek,0.111,TMDL analysis unit
+DOEE Subwatersheds,9,Rock Creek,0.008,TMDL analysis unit
+DOEE Subwatersheds,10,Rock Creek,0.048,TMDL analysis unit
+DOEE Subwatersheds,11,Rock Creek,0.002,TMDL analysis unit
+DOEE Subwatersheds,12,Pinehurst Branch,1.818,TMDL analysis unit
+DOEE Subwatersheds,13,Anacostia River,4.312,TMDL analysis unit
+DOEE Subwatersheds,14,Rock Creek,0.004,TMDL analysis unit
+DOEE Subwatersheds,15,Anacostia River / Sligo Creek,0.193,TMDL analysis unit
+DOEE Subwatersheds,16,Rock Creek,0.109,TMDL analysis unit
+DOEE Subwatersheds,17,Rock Creek,0.068,TMDL analysis unit
+DOEE Subwatersheds,18,Rock Creek / Piney Branch,9.565,TMDL analysis unit
+DOEE Subwatersheds,19,Anacostia River / Sligo Creek,0.057,TMDL analysis unit
+DOEE Subwatersheds,20,Bingham Run,0.674,TMDL analysis unit
+DOEE Subwatersheds,21,Rock Creek,0.044,TMDL analysis unit
+DOEE Subwatersheds,22,Broad Branch,4.648,TMDL analysis unit
+DOEE Subwatersheds,23,Anacostia River / Sligo Creek,0.036,TMDL analysis unit
+DOEE Subwatersheds,24,Anacostia River / Sligo Creek,0.478,TMDL analysis unit
+DOEE Subwatersheds,25,Potomac River / To Little Falls,0.028,TMDL analysis unit
+DOEE Subwatersheds,26,Milkhouse Run,0.267,TMDL analysis unit
+DOEE Subwatersheds,27,Anacostia River / Sligo Creek,0.148,TMDL analysis unit
+DOEE Subwatersheds,28,Anacostia River / Sligo Creek,0.063,TMDL analysis unit
+DOEE Subwatersheds,29,Potomac River,2.535,TMDL analysis unit
+DOEE Subwatersheds,30,Rock Creek,0.094,TMDL analysis unit
+DOEE Subwatersheds,31,Potomac River / To Little Falls,0.384,TMDL analysis unit
+DOEE Subwatersheds,32,Northwest Branch,8.046,TMDL analysis unit
+DOEE Subwatersheds,33,Rock Creek,0.255,TMDL analysis unit
+DOEE Subwatersheds,34,Rock Creek,0.007,TMDL analysis unit
+DOEE Subwatersheds,35,Rock Creek,0.02,TMDL analysis unit
+DOEE Subwatersheds,36,Potomac River / To Little Falls,0.09,TMDL analysis unit
+DOEE Subwatersheds,37,Rock Creek,0.014,TMDL analysis unit
+DOEE Subwatersheds,38,Piney Branch,0.643,TMDL analysis unit
+DOEE Subwatersheds,39,Blagden Run,0.825,TMDL analysis unit
+DOEE Subwatersheds,40,Potomac River / To Little Falls,0.016,TMDL analysis unit
+DOEE Subwatersheds,41,Potomac River / Mill Creek,2.874,TMDL analysis unit
+DOEE Subwatersheds,42,Potomac River / To Little Falls,0.044,TMDL analysis unit
+DOEE Subwatersheds,43,Potomac River / To Little Falls,0.098,TMDL analysis unit
+DOEE Subwatersheds,44,Soapstone Creek,2.09,TMDL analysis unit
+DOEE Subwatersheds,45,Foundry Branch,4.591,TMDL analysis unit
+DOEE Subwatersheds,46,Potomac River / Mill Creek,0.064,TMDL analysis unit
+DOEE Subwatersheds,47,Potomac River / Mill Creek,0.047,TMDL analysis unit
+DOEE Subwatersheds,48,Potomac River / Mill Creek,0.057,TMDL analysis unit
+DOEE Subwatersheds,49,Potomac River / Mill Creek,0.003,TMDL analysis unit
+DOEE Subwatersheds,50,Potomac River / Mill Creek,0.039,TMDL analysis unit
+DOEE Subwatersheds,51,Potomac River / Unknown Creek to Little Falls,0.155,TMDL analysis unit
+DOEE Subwatersheds,52,Anacostia River,27.873,TMDL analysis unit
+DOEE Subwatersheds,53,Dalecarlia Tributary,1.094,TMDL analysis unit
+DOEE Subwatersheds,54,Rock Creek,0.183,TMDL analysis unit
+DOEE Subwatersheds,55,Melvin Hazen Valley Branch,0.705,TMDL analysis unit
+DOEE Subwatersheds,56,Rock Creek,0.005,TMDL analysis unit
+DOEE Subwatersheds,57,Rock Creek,0.959,TMDL analysis unit
+DOEE Subwatersheds,58,Rock Creek,0.008,TMDL analysis unit
+DOEE Subwatersheds,59,Rock Creek,0.024,TMDL analysis unit
+DOEE Subwatersheds,60,Rock Creek,0.014,TMDL analysis unit
+DOEE Subwatersheds,61,Rock Creek,1.492,TMDL analysis unit
+DOEE Subwatersheds,62,Rock Creek,6.488,TMDL analysis unit
+DOEE Subwatersheds,63,Rock Creek,0.064,TMDL analysis unit
+DOEE Subwatersheds,64,Anacostia River / To MD - Anacostia,0.735,TMDL analysis unit
+DOEE Subwatersheds,65,C & O Canal,2.481,TMDL analysis unit
+DOEE Subwatersheds,66,Rock Creek,0.039,TMDL analysis unit
+DOEE Subwatersheds,67,Klingle Valley Run,0.695,TMDL analysis unit
+DOEE Subwatersheds,68,Rock Creek,0.006,TMDL analysis unit
+DOEE Subwatersheds,69,Rock Creek,0.029,TMDL analysis unit
+DOEE Subwatersheds,70,Rock Creek,0.01,TMDL analysis unit
+DOEE Subwatersheds,71,Battery Kemble Creek,0.937,TMDL analysis unit
+DOEE Subwatersheds,72,Rock Creek,0.028,TMDL analysis unit
+DOEE Subwatersheds,73,Potomac River,0.637,TMDL analysis unit
+DOEE Subwatersheds,74,Anacostia River / To MD - Anacostia,0.022,TMDL analysis unit
+DOEE Subwatersheds,75,Anacostia River / To MD - Anacostia,0.184,TMDL analysis unit
+DOEE Subwatersheds,76,Normanstone Creek,0.881,TMDL analysis unit
+DOEE Subwatersheds,77,Rock Creek,0.38,TMDL analysis unit
+DOEE Subwatersheds,78,Hickey Run,4.467,TMDL analysis unit
+DOEE Subwatersheds,79,Potomac River,5.549,TMDL analysis unit
+DOEE Subwatersheds,80,Anacostia River / To MD - Anacostia,0.025,TMDL analysis unit
+DOEE Subwatersheds,81,Anacostia River,0.259,TMDL analysis unit
+DOEE Subwatersheds,82,Rock Creek,0.138,TMDL analysis unit
+DOEE Subwatersheds,83,Anacostia River,0.289,TMDL analysis unit
+DOEE Subwatersheds,84,Rock Creek,0.036,TMDL analysis unit
+DOEE Subwatersheds,85,Rock Creek,0.01,TMDL analysis unit
+DOEE Subwatersheds,86,Dumbarton Oaks,0.551,TMDL analysis unit
+DOEE Subwatersheds,87,Rock Creek,0.019,TMDL analysis unit
+DOEE Subwatersheds,88,Anacostia River,0.037,TMDL analysis unit
+DOEE Subwatersheds,89,Rock Creek,0.178,TMDL analysis unit
+DOEE Subwatersheds,90,Anacostia River,0.121,TMDL analysis unit
+DOEE Subwatersheds,91,Rock Creek,0.02,TMDL analysis unit
+DOEE Subwatersheds,92,Anacostia River,0.08,TMDL analysis unit
+DOEE Subwatersheds,93,Rock Creek,0.021,TMDL analysis unit
+DOEE Subwatersheds,94,Anacostia River,0.017,TMDL analysis unit
+DOEE Subwatersheds,95,Anacostia River,0.033,TMDL analysis unit
+DOEE Subwatersheds,96,Rock Creek,0.041,TMDL analysis unit
+DOEE Subwatersheds,97,Anacostia River,0.003,TMDL analysis unit
+DOEE Subwatersheds,98,Rock Creek,0.002,TMDL analysis unit
+DOEE Subwatersheds,99,Anacostia River,0.024,TMDL analysis unit
+DOEE Subwatersheds,100,Rock Creek,0.002,TMDL analysis unit
+DOEE Subwatersheds,101,Rock Creek,0.023,TMDL analysis unit
+DOEE Subwatersheds,102,Lower Beaverdam Creek,0.13,TMDL analysis unit
+DOEE Subwatersheds,103,Nash Run,1.911,TMDL analysis unit
+DOEE Subwatersheds,104,Rock Creek,0.004,TMDL analysis unit
+DOEE Subwatersheds,105,Rock Creek,0.008,TMDL analysis unit
+DOEE Subwatersheds,106,Rock Creek,0.013,TMDL analysis unit
+DOEE Subwatersheds,107,Watts Branch - Lower,1.662,TMDL analysis unit
+DOEE Subwatersheds,108,Kingman Lake,2.795,TMDL analysis unit
+DOEE Subwatersheds,109,Rock Creek,0.004,TMDL analysis unit
+DOEE Subwatersheds,110,Potomac River,6.39,TMDL analysis unit
+DOEE Subwatersheds,111,Potomac River,0.02,TMDL analysis unit
+DOEE Subwatersheds,112,Rock Creek,0.008,TMDL analysis unit
+DOEE Subwatersheds,113,Watts Branch - Upper,3.433,TMDL analysis unit
+DOEE Subwatersheds,114,Rock Creek,0.008,TMDL analysis unit
+DOEE Subwatersheds,115,Rock Creek,0.01,TMDL analysis unit
+DOEE Subwatersheds,116,Potomac River,0.003,TMDL analysis unit
+DOEE Subwatersheds,117,Rock Creek,0.01,TMDL analysis unit
+DOEE Subwatersheds,118,Potomac River,0.005,TMDL analysis unit
+DOEE Subwatersheds,119,Potomac River,0.041,TMDL analysis unit
+DOEE Subwatersheds,120,Anacostia River / Benning-ECap,3.411,TMDL analysis unit
+DOEE Subwatersheds,121,Potomac River,0.079,TMDL analysis unit
+DOEE Subwatersheds,122,Anacostia River / Benning-ECap,0.047,TMDL analysis unit
+DOEE Subwatersheds,123,Tidal Basin,1.658,TMDL analysis unit
+DOEE Subwatersheds,124,Anacostia River / Benning-ECap,0.08,TMDL analysis unit
+DOEE Subwatersheds,125,Potomac River,0.024,TMDL analysis unit
+DOEE Subwatersheds,126,Anacostia River / Benning-ECap,0.092,TMDL analysis unit
+DOEE Subwatersheds,127,Potomac River,0.039,TMDL analysis unit
+DOEE Subwatersheds,128,Fort Chaplin Tributary,1.179,TMDL analysis unit
+DOEE Subwatersheds,129,Anacostia River / Benning-ECap,0.01,TMDL analysis unit
+DOEE Subwatersheds,130,Potomac River,0.02,TMDL analysis unit
+DOEE Subwatersheds,131,Anacostia River / Ridge,0.507,TMDL analysis unit
+DOEE Subwatersheds,132,Anacostia River / Ridge,0.016,TMDL analysis unit
+DOEE Subwatersheds,133,Potomac River,0.031,TMDL analysis unit
+DOEE Subwatersheds,134,Washington Ship Channel,3.373,TMDL analysis unit
+DOEE Subwatersheds,135,Potomac River,0.008,TMDL analysis unit
+DOEE Subwatersheds,136,Potomac River,0.003,TMDL analysis unit
+DOEE Subwatersheds,137,Potomac River,0.007,TMDL analysis unit
+DOEE Subwatersheds,138,Potomac River,0.036,TMDL analysis unit
+DOEE Subwatersheds,139,Anacostia River / Northwest Anacostia,0.039,TMDL analysis unit
+DOEE Subwatersheds,140,Fort Dupont Tributary,1.656,TMDL analysis unit
+DOEE Subwatersheds,141,Anacostia River / Northwest Anacostia,0.013,TMDL analysis unit
+DOEE Subwatersheds,142,Anacostia River / Northwest Anacostia,0.025,TMDL analysis unit
+DOEE Subwatersheds,143,Pope Branch,1.135,TMDL analysis unit
+DOEE Subwatersheds,144,Potomac River,0.015,TMDL analysis unit
+DOEE Subwatersheds,145,Potomac River,0.053,TMDL analysis unit
+DOEE Subwatersheds,146,Anacostia River,0.064,TMDL analysis unit
+DOEE Subwatersheds,147,Anacostia River,3.688,TMDL analysis unit
+DOEE Subwatersheds,148,Anacostia River / Northwest Anacostia,0.116,TMDL analysis unit
+DOEE Subwatersheds,149,Potomac River,0.009,TMDL analysis unit
+DOEE Subwatersheds,150,Anacostia River / Northwest Anacostia,0.028,TMDL analysis unit
+DOEE Subwatersheds,151,Anacostia River,0.043,TMDL analysis unit
+DOEE Subwatersheds,152,Fort Davis Tributary,0.947,TMDL analysis unit
+DOEE Subwatersheds,153,Texas Avenue Tributary,1.009,TMDL analysis unit
+DOEE Subwatersheds,154,Anacostia River,0.105,TMDL analysis unit
+DOEE Subwatersheds,155,Anacostia River / Naylor,0.01,TMDL analysis unit
+DOEE Subwatersheds,156,Anacostia River / Northwest Anacostia,0.082,TMDL analysis unit
+DOEE Subwatersheds,157,Anacostia River / Naylor,0.52,TMDL analysis unit
+DOEE Subwatersheds,158,Oxon Run,8.786,TMDL analysis unit
+DOEE Subwatersheds,159,Fort Stanton Tributary,1.12,TMDL analysis unit
+DOEE Subwatersheds,160,Anacostia River / Northwest Anacostia,0.211,TMDL analysis unit
+DOEE Subwatersheds,161,Anacostia River,0.053,TMDL analysis unit
+DOEE Subwatersheds,162,Anacostia River,0.067,TMDL analysis unit
+DOEE Subwatersheds,163,Anacostia River / Suitland-Stickfoot,0.037,TMDL analysis unit
+DOEE Subwatersheds,164,Anacostia River / Suitland-Stickfoot,0.153,TMDL analysis unit
+DOEE Subwatersheds,165,Anacostia River / Suitland-Stickfoot,2.516,TMDL analysis unit
+DOEE Subwatersheds,166,Anacostia River / Suitland-Stickfoot,0.11,TMDL analysis unit
+DOEE Subwatersheds,167,Anacostia River / Northwest Anacostia,0.013,TMDL analysis unit
+DOEE Subwatersheds,168,Anacostia River / Northwest Anacostia,0.003,TMDL analysis unit
+DOEE Subwatersheds,169,Anacostia River / Suitland-Stickfoot,1.232,TMDL analysis unit
+DOEE Subwatersheds,170,Anacostia River / Northwest Anacostia,0.009,TMDL analysis unit
+DOEE Subwatersheds,171,Potomac River,12.696,TMDL analysis unit
+DOEE Subwatersheds,172,Anacostia River / Suitland-Stickfoot,0.163,TMDL analysis unit
+DOEE Subwatersheds,173,Anacostia River / Suitland-Stickfoot,0.005,TMDL analysis unit
+DOEE Subwatersheds,174,Anacostia River / Suitland-Stickfoot,0.022,TMDL analysis unit
+DOEE Subwatersheds,175,Anacostia River / Suitland-Stickfoot,0.01,TMDL analysis unit
+DOEE Subwatersheds,176,Anacostia River / Suitland-Stickfoot,0.009,TMDL analysis unit
+DOEE Subwatersheds,177,Anacostia River / Suitland-Stickfoot,0.068,TMDL analysis unit
+DOEE Subwatersheds,178,Anacostia River / Suitland-Stickfoot,0.026,TMDL analysis unit
+DOEE Subwatersheds,179,Anacostia River / Suitland-Stickfoot,0.007,TMDL analysis unit
+DOEE Subwatersheds,180,Potomac River,1.303,TMDL analysis unit
+DOEE Subwatersheds,181,Potomac River,0.416,TMDL analysis unit
+DOEE Subwatersheds,182,Potomac River,0.016,TMDL analysis unit
+DOEE Subwatersheds,183,Potomac River,0.026,TMDL analysis unit
+DOEE Subwatersheds,184,Potomac River,0.096,TMDL analysis unit
+DOEE Subwatersheds,185,Potomac River,0.064,TMDL analysis unit
+DOEE Subwatersheds,186,Potomac River / Oxon Cove,0.245,TMDL analysis unit
+DOEE Subwatersheds,187,Potomac River,0.048,TMDL analysis unit
+DOEE Subwatersheds,188,Potomac River,0.012,TMDL analysis unit
+USGS WBD HUC-10,0207001003,Cameron Run-Potomac River,623.96,USGS Watershed
+USGS WBD HUC-10,0206000603,Western Branch Patuxent River,288.99,USGS Watershed
+USGS WBD HUC-10,0207001001,Rock Creek-Potomac River,307.39,USGS Watershed
+USGS WBD HUC-10,0207000810,Difficult Run-Potomac River,476.97,USGS Watershed
+USGS WBD HUC-10,0207001002,Anacostia River,433.37,USGS Watershed
+USGS WBD HUC-10,0206000604,Upper Patuxent River,312.06,USGS Watershed

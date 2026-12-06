@@ -221,3 +221,32 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ============================================================
+# The Invisible River — geospatial data exclusions
+# ============================================================
+
+# Large raw data files (too large for Git; documented in catalog)
+data/raw/
+data/interim/
+
+# Processed GeoPackages (reproducible from raw data)
+data/processed/*.gpkg
+data/processed/*.tif
+
+# Export GeoPackages (reproducible)
+data/exports/vector/*.gpkg
+data/exports/raster/*.tif
+
+# Keep small tables and metadata
+!data/metadata/
+!data/exports/tables/
+
+# Keep .gitkeep placeholder files if any
+!**/.gitkeep
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Temporary scripts
+get_huc12.py
