@@ -105,25 +105,39 @@ and what it means that this raster was conditioned by DC's stormwater pipe netwo
 
 ## Exercise 4: Creating a Hillshade
 
-**Prerequisite:** Exercise 3 must be complete; LiDAR DEM (`demaoi.tif`) must be downloaded
-separately from USGS ScienceBase (DOI: 10.5066/P9AJLI3I) due to file size (1.52 GB).
+**Files:** `data/raw/elevation/dem_tif/demaoi.tif` (1-meter LiDAR DEM — present in working copy)
 
-**If you have the DEM:**
-1. Load `demaoi.tif`
-2. **Raster → Analysis → Hillshade**
+1. **Load the DEM in QGIS:**
+   - Layer → Add Layer → Add Raster Layer
+   - Navigate to `data/raw/elevation/dem_tif/demaoi.tif`
+   - Note: 7.28 GB file — QGIS loads it using overviews; initial display may be slow
+
+2. **Style the DEM as elevation:**
+   - Layer Properties → Symbology → Render type: Singleband pseudocolor
+   - Color ramp: `Spectral` (inverted) or `terrain`
+   - Min: 0, Max: 170 (approximate DC elevation range in metres)
+
+3. **Generate a hillshade:**
+   - **Raster → Analysis → Hillshade**
    - Input: `demaoi.tif`
-   - Azimuth: 315 (northwest light)
-   - Altitude: 45
-   - Output: `outputs/maps/dc_hillshade.tif`
+   - Azimuth: 315 (northwest light — standard cartographic convention)
+   - Altitude: 45 degrees
+   - Output: `data/interim/dc_hillshade_qgis.tif`
+   - Note: a 2048-pixel analytical hillshade is also already at `data/interim/dc_hillshade.tif`
 
-**Using Cat.tif as a proxy hillshade (available now):**
-1. Apply a colour ramp to `Cat.tif` as above
-2. Set the layer opacity to 70%
-3. Place a solid grey layer underneath (dc_boundary styled grey)
-4. The flow accumulation pattern roughly traces the valley topography
+4. **Composite the hillshade with elevation:**
+   - Load the DEM with a colour ramp and 50% opacity
+   - Load the hillshade layer underneath in grayscale
+   - The combined effect creates shaded relief
 
-**What you should learn:** Hillshade reveals landform in ways flat maps cannot.
-The Cat.tif flow accumulation serves as a drainage proxy even without the full DEM.
+5. **Alternative — load the pre-computed hillshade:**
+   - Load `data/interim/dc_hillshade.tif` (15.7 MB, 2048-pixel overview)
+   - Apply grayscale symbology (min=0, max=1)
+
+**What you should learn:** Hillshade reveals landform that flat maps cannot show.
+DC's topography includes the Rock Creek valley (prominent northwest-southeast trough),
+the low-lying Anacostia floodplain, and the Capitol Hill / Navy Yard ridge.
+These topographic features directly shaped the city's drainage geography.
 
 ---
 
@@ -297,12 +311,14 @@ scale, and export settings for publication-quality maps.
 
 After completing the exercises, your QGIS project should have:
 
-- [ ] All basemap layers (boundary, watersheds, subwatersheds, streams, waterbodies)
+- [ ] All basemap layers (boundary, watersheds, subwatersheds, HUC-8/10/12, streams, waterbodies)
 - [ ] Impervious surface layer with scale-dependent rendering
 - [ ] Stormwater infrastructure layers (CSS/MS4 areas, outfalls, drains, BMPs)
-- [ ] Flood hazard layers from `invisible_river_flood.gpkg`
+- [ ] Flood hazard layers from `invisible_river_flood.gpkg` (use SFHA-filtered layers for analysis)
 - [ ] Tree canopy summary layers
 - [ ] Flow accumulation raster (Cat.tif)
+- [ ] Flow direction raster (Fdr.tif) — use nearest-neighbour resampling when downscaling
+- [ ] LiDAR DEM (demaoi.tif) or derived hillshade
 - [ ] Sensible layer groups in the layer panel
 - [ ] Project saved as `qgis/invisible_river.qgz`
 
@@ -311,13 +327,17 @@ After completing the exercises, your QGIS project should have:
 **File:** `data/exports/vector/invisible_river_flood.gpkg`
 
 Add these layers:
-- `floodplains_2023` — FEMA NFHL regulatory floodplain (blue)
-- `flood_model_100yr` — DOEE 100-year integrated flood model (dark red)
-- `flood_model_1yr` — DOEE 1-year scenario (light orange)
-- `tidal_flood_hazard` — Tidal shoreline hazard (teal)
+- `floodplains_2023_sfha` — **FEMA SFHA only** (Zone A/AE, 1% annual chance) — use this for analysis
+- `floodplains_2023` — FEMA all zones (includes Zone X which covers most of DC)
+- `flood_model_100yr` — DOEE 100-year integrated flood model
+- `flood_model_1yr` — DOEE 1-year scenario (chronic flood risk areas)
+- `tidal_flood_hazard` — Tidal shoreline hazard
 
-**Compare:** Where does the DOEE 100-year model extend beyond the FEMA floodplain?
-These areas represent urban flooding risk not captured in regulatory mapping.
+**Important:** The full FEMA 2023 layer covers all of DC (177 km²), not just the flood hazard
+area. Always use `floodplains_2023_sfha` when you want only the regulatory flood zone.
+
+**Compare:** Where does the DOEE 100-year model (51.16 km²) extend beyond the FEMA SFHA
+(30.79 km²)? These areas represent flood exposure not captured in FEMA's regulatory mapping.
 
 ---
 

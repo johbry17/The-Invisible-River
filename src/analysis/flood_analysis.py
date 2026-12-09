@@ -38,8 +38,17 @@ for d in [PROCESSED, TABLES, MAPS]:
 
 
 def load_flood_layers() -> dict:
-    """Load all flood-related layers from raw data."""
+    """Load all flood-related layers from raw data.
+
+    For the FEMA NFHL layers, also creates a SFHA-filtered version containing
+    only the Special Flood Hazard Area polygons (Zone A, AE, AH, AO, A99, VE, V).
+    Zone X (minimal / 500-year hazard) covers most of DC and must not be treated
+    as equivalent to the 100-year flood hazard.
+    """
     layers = {}
+
+    # FEMA SFHA zone designations (100-year flood + coastal)
+    SFHA_ZONES = {"A", "AE", "AH", "AO", "A99", "VE", "V", "AR"}
 
     specs = [
         ("floodplains_2023", "flood", "FEMA NFHL Floodplains 2023"),
@@ -57,11 +66,22 @@ def load_flood_layers() -> dict:
             gdf = gpd.read_file(path)
             gdf = reproject(gdf, DC_CRS)
             gdf = validate_and_fix(gdf, label=stem)
-            gdf = calculate_area_km2(gdf)
+            # Recalculate area in projected CRS (not stored attribute)
+            gdf["geom_area_km2"] = gdf.geometry.area / 1e6
+            total_area = gdf["geom_area_km2"].sum()
             layers[stem] = (gdf, label)
             logger.info("%-35s %4d features  %.2f km²  cols: %s",
-                        label, len(gdf), gdf["area_km2"].sum(),
+                        label, len(gdf), total_area,
                         list(gdf.columns)[:6])
+
+            # For FEMA layers, add an SFHA-filtered version
+            if "floodplains" in stem and "FLD_ZONE" in gdf.columns:
+                sfha = gdf[gdf["FLD_ZONE"].isin(SFHA_ZONES)].copy()
+                sfha_key = stem + "_sfha"
+                sfha_label = label + " (SFHA only: Zone A/AE)"
+                layers[sfha_key] = (sfha, sfha_label)
+                logger.info("  → SFHA filter: %d features  %.2f km²",
+                            len(sfha), sfha["geom_area_km2"].sum())
         else:
             logger.warning("Missing: %s", path)
 
@@ -97,7 +117,9 @@ def compute_flood_exposure_by_watershed(
 
             try:
                 clipped = gpd.clip(flood_gdf, ws_geom)
-                flood_area = clipped["area_km2"].sum()
+                # Use post-clip geometry area, not the pre-existing area_km2 attribute,
+                # which carries the original (unclipped) polygon area.
+                flood_area = clipped.geometry.area.sum() / 1e6
             except Exception as exc:
                 logger.warning("Clip failed for %s / %s: %s", stem, ws_name, exc)
                 flood_area = np.nan

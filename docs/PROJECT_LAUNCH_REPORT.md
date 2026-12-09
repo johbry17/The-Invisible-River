@@ -1,461 +1,247 @@
 # The Invisible River: DC's Hidden Hydrology
-## Project Launch Report
+## Project Status Report — Phase 1.5 (Foundation Audit and Integration)
 
 **Author:** Bryan Johns  
 **Date:** December 2026  
-**Status:** Data foundation established; analysis phase complete
+**Repository:** johbry17/The-Invisible-River  
+**Phase:** 1.5 — Foundation audit, corrections, and integration of manual downloads
+
+> **This report reflects the state of the project after Phase 1.5 audit and corrections.
+> Phase 1 findings that were incorrect have been corrected here. See
+> `docs/PHASE_1_AUDIT.md` for a full account of what was wrong, what was changed,
+> and how corrections were validated.**
 
 ---
 
 ## Executive Summary
 
-This report documents the completion of the data acquisition, exploratory analysis,
-and feasibility investigation phase of **The Invisible River: DC's Hidden Hydrology —
-Watersheds, Stormwater, and the Urban Landscape**.
+The Invisible River is a geospatial research and data visualisation project
+investigating how urban development has reshaped the natural drainage geography
+of Washington, DC. This report documents the completion of the data foundation
+phase, including an independent audit of Phase 1 outputs that identified and
+corrected several significant errors.
 
-Starting from a bare repository, this phase has:
-- **Downloaded 57 raw data files** (~2.3 GB) spanning six thematic categories
-- **Executed complete spatial analysis** producing impervious surface statistics,
-  watershed characterisations, flood exposure estimates, and infrastructure inventories
-- **Generated 6 Jupyter notebooks**, 4+ analytical maps, and 5+ summary tables
-- **Built three export GeoPackages** ready for QGIS and eventual Leaflet use
-- **Established a modular Python processing pipeline** designed for expansion
+**Verified findings:**
+- Washington DC has **72.52 km² of impervious surface** (40.9% of its 177.46 km² total area, including water surfaces)
+- Anacostia River watershed is the most impervious at **45.7%**; Potomac direct drainage is least at **36.6%**
+- FEMA Special Flood Hazard Area (Zone A/AE): **30.79 km²**
+- DOEE Integrated Flood Model 100-year scenario: **51.16 km²** (66% more than FEMA SFHA)
+- DOEE BMP inventory: **58,226 records**, majority of which are trees and rain barrels
+- 7 HUC-12 watershed units contain DC territory (not 6 as previously stated)
 
-The central finding of this phase: **Washington DC is 40.9% impervious surface**,
-with significant variation across its three major drainage basins. The city's urban
-core is served by an aging Combined Sewer System that creates combined sewer overflow
-(CSO) risk during heavy rainfall. DOEE's integrated flood model covers significantly
-more area than FEMA's regulatory mapping, suggesting that interior pluvial flooding
-is a major under-mapped risk. 58,226 green infrastructure installations are documented —
-a substantial but geographically uneven response.
+**Corrected from Phase 1:**
+- Phase 1 erroneously reported FEMA floodplain area as "~7.3 km²" (was file size in MB, not area in km²)
+- Phase 1 erroneously reported DOEE 100-year flood model as "~102 km²" (pre-clip area bug; correct: 51.16 km²)
+- Subwatershed impervious values reported up to 3,337% (pre-clip area bug; correct range: 2.5–99.9%)
+- Major watershed imperviousness off by 1–2 ppts (same bug; now corrected)
+- Flow direction raster values reported as 1–12 (bilinear resampling artefact; correct: 1,2,4,8,16,32,64,128)
 
 ---
 
-## 1. Dataset Inventory Summary
+## 1. Dataset Inventory
 
-### 1.1 Successfully Acquired Datasets (Status 1–2: Downloaded)
+See `docs/dataset_catalog.md` for the full catalog with status, format, CRS,
+and known limitations for all 48 logged datasets.
 
-#### Boundaries
-| Dataset | Features | Size | CRS | Source |
-|---|---|---|---|---|
-| DC Municipal Boundary | 1 | 0.5 MB | EPSG:4326 | DC GIS |
-| Neighborhood Clusters | 46 | 1.5 MB | EPSG:4326 | DC GIS |
-| DC Quadrants | 4 | 0.6 MB | EPSG:4326 | DC GIS |
+### 1.1 Summary by Theme
 
-#### Hydrology
-| Dataset | Features | Size | CRS | Source |
-|---|---|---|---|---|
-| DC Watersheds (major) | 3 | 0.5 MB | EPSG:4326 | DOEE / DC GIS |
-| DC Subwatersheds (TMDL) | 188 | 2.7 MB | EPSG:4326 | DOEE / DC GIS |
-| Watersheds (alt layer) | — | 0.2 MB | EPSG:4326 | DC GIS |
-| Hydrography (stream lines) | 1,097 | 2.1 MB | EPSG:4326 | DC GIS |
-| Hydrography Centerline | — | 2.1 MB | EPSG:4326 | DC GIS |
-| Waterbodies | 1,293 | 5.0 MB | EPSG:4326 | DC GIS |
-| Wetland Types | — | 1.2 MB | EPSG:4326 | DC GIS |
-| Wetland Types (General) | — | 1.2 MB | EPSG:4326 | DC GIS |
-| Chesapeake Bay Watersheds | — | 0.2 MB | EPSG:4326 | DC GIS |
-| NHDPlus HR Flowlines (DC region) | 4,642 | 25 MB | EPSG:4326 | USGS |
-| NHDPlus HR Waterbodies (DC region) | 514 | 1.6 MB | EPSG:4326 | USGS |
-| USGS WBD HUC-8 (DC region) | 3 | 13 MB | EPSG:4326 | USGS |
-| USGS WBD HUC-10 (DC region) | 6 | 29 MB | EPSG:4326 | USGS |
-| Soil Type | 2,648 | 15.7 MB | EPSG:4326 | DC GIS |
-| Soil Type by Slope | 2,648 | 15.7 MB | EPSG:4326 | DC GIS |
+| Theme | Datasets | Key layers |
+|---|---|---|
+| Boundaries | 3 | DC boundary, quadrants, neighbourhood clusters |
+| Watersheds & Hydrology | 15 | DC watersheds, subwatersheds, HUC-8/10/12, streams, NHD flowlines, wetlands, soils |
+| Impervious Surfaces | 3 | 2021, 2023, 2025 editions (249K–250K features each) |
+| Stormwater & Sewer | 7 | CSS/MS4 areas & sewersheds, outfalls, storm drains, BMPs |
+| Flood Hazard | 7 | FEMA NFHL 2016/2020/2023, DOEE integrated model 1yr/100yr, tidal, storm surge |
+| Tree Canopy | 5 | By ward and ANC, 2015 and 2020 |
+| Terrain & Elevation | 4 | 1-m LiDAR DEM (7.3 GB), flow accumulation (117 MB), flow direction (361 MB), hillshade |
 
-#### Impervious Surfaces
-| Dataset | Features | Size | CRS | Source |
-|---|---|---|---|---|
-| Impervious Surface 2025 | 249,250 | 367 MB | EPSG:4326 | DOEE / DC GIS |
-| Impervious Surface 2023 | ~249K | 361 MB | EPSG:4326 | DOEE / DC GIS |
-| Impervious Surface 2021 | ~249K | 362 MB | EPSG:4326 | DOEE / DC GIS |
+### 1.2 Notable Gaps
 
-#### Stormwater and Sewer
-| Dataset | Features | Size | CRS | Source |
-|---|---|---|---|---|
-| Combined Sewer System Area (CSS) | — | 0.2 MB | EPSG:4326 | DC GIS |
-| CSS Sewershed | — | 0.5 MB | EPSG:4326 | DC GIS |
-| MS4 Area | — | 0.7 MB | EPSG:4326 | DC GIS |
-| MS4 Sewershed | — | 3.2 MB | EPSG:4326 | DC GIS |
-| MS4 Outfalls | 587 | 0.6 MB | EPSG:4326 | DC GIS |
-| Storm Drains (DOEE) | 3,184 | 1.4 MB | EPSG:4326 | DC GIS / DOEE |
-| DOEE Best Management Practices | 58,226 | 101 MB | EPSG:4326 | DC GIS / DOEE |
+| Dataset | Status | Path forward |
+|---|---|---|
+| Stormwater pipe network | Restricted | Cannot be acquired; noted in USGS documentation |
+| Historical buried waterway GIS | Not found | Research strategy in `docs/HISTORICAL_HYDROLOGY_RESEARCH.md` |
+| NLCD / CBP 1-m land cover | Not acquired | Acquire in Phase 2 for complete land cover breakdown |
+| CSO overflow records | Not acquired | EPA ECHO has partial data; structured records need FOIA |
 
-#### Flood Hazard
-| Dataset | Features | Size | CRS | Source |
-|---|---|---|---|---|
-| FEMA Floodplains 2023 | 402 | 7.3 MB | EPSG:4326 | DC GIS / FEMA |
-| FEMA Floodplains 2020 | 394 | 7.2 MB | EPSG:4326 | DC GIS / FEMA |
-| FEMA Floodplains 2016 | 385 | 7.2 MB | EPSG:4326 | DC GIS / FEMA |
-| DOEE Integrated Flood Model 100yr | 8,618 | 102 MB | EPSG:4326 | DC GIS / DOEE |
-| DOEE Integrated Flood Model 1yr | 4,567 | 46 MB | EPSG:4326 | DC GIS / DOEE |
-| Tidal Shoreline Flood Hazard | 6 | 25 MB | EPSG:4326 | DC GIS / DOEE |
-| Hurricane Storm Surge | 19 | 9.1 MB | EPSG:4326 | DC GIS / DOEE |
-| CRS Special Flood Hazard Areas | 314 | 1.4 MB | EPSG:4326 | DC GIS |
+---
 
-#### Tree Canopy (Summary Layers)
-| Dataset | Features | Size | Source |
+## 2. Verified Analytical Findings
+
+All findings below were independently recalculated from raw source data.
+See `docs/PHASE_1_AUDIT.md` for methodology.
+
+### 2.1 Impervious Surface (2025)
+
+| Metric | Value | Denominator |
+|---|---|---|
+| DC total impervious | 72.52 km² | — |
+| DC impervious % | **40.9%** | 177.46 km² (total jurisdiction incl. water) |
+| Anacostia watershed | 33.98 km² / **45.7%** | 74.35 km² |
+| Rock Creek watershed | 15.22 km² / **38.6%** | 39.41 km² |
+| Potomac direct drainage | 23.29 km² / **36.6%** | 63.70 km² |
+
+**Denominator note:** 177.46 km² includes water surfaces within DC's jurisdiction
+(Potomac and Anacostia rivers). Using a land-only denominator would increase
+the percentage to approximately 45–47%; an exact figure requires a water-mask layer
+not currently in the project.
+
+**Subwatershed range:** 2.5%–99.9% across 188 TMDL subwatersheds, median 42.5%.
+
+### 2.2 Flood Hazard
+
+| Layer | Total area (km²) | Method |
+|---|---|---|
+| FEMA NFHL 2023 — all zones | 177.44 | Covers entire DC including Zone X (minimal hazard) |
+| FEMA NFHL 2023 — SFHA only (Zone A/AE) | **30.79** | 1% annual chance flood zones |
+| FEMA NFHL 2023 — Zone X (500-year) | 3.92 | 0.2% annual chance |
+| FEMA NFHL 2023 — Zone X (minimal) | 142.02 | Low/no hazard |
+| DOEE Integrated Model 100-year | **51.16** | Full layer area, geometry.area |
+| DOEE Integrated Model 1-year | **21.04** | Full layer area, geometry.area |
+| Tidal Shoreline Flood Hazard | 22.67 | Potomac/Anacostia tidal |
+| Hurricane Storm Surge | 16.21 | Storm surge scenarios |
+
+**Important distinction:** The FEMA layer stores all zones including Zone X
+(minimal hazard covering 142 km²). Any comparison with the DOEE model must
+use only the SFHA-filtered layer. The exported `flood_hazard.gpkg` now includes
+both complete and SFHA-filtered FEMA layers.
+
+**On DOEE vs FEMA:** The DOEE 100-year model (51.16 km²) covers 66% more area
+than the FEMA SFHA (30.79 km²). The composition of this difference — riverine,
+pluvial, and tidal components — is not fully documented in the available layer
+attributes. The DOEE model's `DEPTH` field (0.5–3.0 ft or m — unit requires
+confirmation from DOEE) provides flood depth information.
+
+### 2.3 Green Infrastructure (BMP Inventory)
+
+**Total records: 58,226** (58,224 unique IDs; 2 duplicates — negligible)
+
+| BMP Type | Records | % |
+|---|---|---|
+| Shade Tree | 14,559 | 25.0% |
+| Tree planting | 9,200 | 15.8% |
+| Rain Barrel | 7,784 | 13.4% |
+| Bayscaping | 4,405 | 7.6% |
+| Intensive green roof | 2,350 | 4.0% |
+| Traditional bioretention | 2,102 | 3.6% |
+| Extensive green roof | 1,880 | 3.2% |
+| Other types | 15,946 | 27.4% |
+
+**Note:** ~61% of records are trees, rain barrels, or landscaping interventions.
+These are legitimate BMPs but should be distinguished from capital engineering
+BMPs (bioretention, permeable pavement, cisterns) in any performance analysis.
+
+### 2.4 Watershed Boundaries
+
+| System | Units | Coverage | Appropriate use |
 |---|---|---|---|
-| Urban Tree Canopy by Ward 2020 | 8 | 0.9 MB | DC GIS |
-| Urban Tree Canopy by ANC 2020 | 40 | 1.7 MB | DC GIS |
-| Urban Tree Canopy by DC 2020 | 1 | 0.5 MB | DC GIS |
-| Urban Tree Canopy by Ward 2015 | 8 | 0.9 MB | DC GIS |
-| Urban Tree Canopy by ANC 2015 | 40 | 1.7 MB | DC GIS |
+| DOEE DC Watersheds | 3 | DC only (clipped) | DC-specific major basin analysis |
+| DOEE Subwatersheds (TMDL) | 188 | DC only | DC drainage management; primary analytical unit |
+| USGS WBD HUC-10 | 6 | Regional (DC + MD + VA) | Regional drainage context |
+| USGS WBD HUC-12 | 7 (primary DC) + 6 (context) | Regional | USGS StreamStats watershed context |
 
-#### Elevation and Terrain (USGS StreamStats)
-| Dataset | Size | Resolution | CRS | Source |
-|---|---|---|---|---|
-| Cat.tif — Flow Accumulation (pipe-informed) | 116 MB | 1 m | NAD83 | USGS (DOI: 10.5066/P9AJLI3I) |
-| Fdr.tif — Flow Direction (pipe-informed) | 360 MB | 1 m | NAD83 | USGS (DOI: 10.5066/P9AJLI3I) |
-| demaoi.tif — 1-m LiDAR DEM | 1.52 GB (compressed) | 1 m | NAD83 | USGS (DOI: 10.5066/P9AJLI3I) |
+**Key fact:** No HUC boundary unit is entirely within DC. All 7 primary HUC-12
+units extend into MD and/or VA. The DOEE subwatersheds are the most analytically
+appropriate unit for DC-specific work.
 
-> Note: The DEM (`demaoi.tif`) was identified and its download URL documented but
-> not retrieved in this session due to file size (1.52 GB). Manual download required.
+### 2.5 Terrain Products
 
----
+All three USGS StreamStats rasters (DEM, flow direction, flow accumulation)
+are **co-registered**: identical extent, 1-m resolution, EPSG:26985.
 
-### 1.2 Failed or Restricted Acquisitions (Status 4–5)
-
-| Dataset | Status | Reason |
-|---|---|---|
-| HUC-12 Subwatersheds | 4 — Identified | USGS WBD service returns HTTP 500 for GeoJSON format; HUC-12 data needs manual download from USGS National Map (WBD Region 02 GPKG, 430 MB) |
-| DC Stormwater Pipe Network | 5 — Restricted | Explicitly noted as protected in USGS StreamStats documentation; DC GIS does not publish a complete pipe network layer |
-| Historical buried waterway alignments | 4 — Not found | No authoritative digitized dataset found for DC; some partial work exists in academic literature but no downloadable GIS layer was identified |
-| CSO overflow event records | 4 — Identified | DC Water does not publish structured GIS records; EPA ECHO enforcement database has some data; structured historical records require FOIA request |
-| 1-m LiDAR DEM | 4 — Identified | Exists at USGS ScienceBase (DOI: 10.5066/P9AJLI3I); 1.52 GB compressed; documented for manual retrieval |
-| Impervious Surface 2025 (raster) | 4 — Identified | The polygon layer was downloaded (249K features); a 1-m rasterized version would be more efficient for analysis but was not found as a direct download |
-
----
-
-## 2. Initial Analytical Findings
-
-### 2.1 Watershed Geography
-
-Washington DC drains through three major basins:
-1. **Rock Creek** — drains the northwest quadrant; natural valley largely preserved in Rock Creek Park
-2. **Anacostia River** — drains the northeast and east; highly urbanised, historically contaminated
-3. **Potomac River direct drainage** — the central and southwest portions drain directly to the Potomac
-
-The DOEE DC Subwatersheds (188 TMDL analysis units) provide the finest available
-spatial resolution for watershed analysis. These units reflect actual drainage management —
-incorporating both surface flow and CSS/MS4 pipe routing — and are used in TMDL
-compliance reporting. They are the recommended primary analytical unit for DC-specific
-spatial analysis.
-
-The USGS HUC-10 boundaries (6 units) provide regional context connecting DC to
-the broader Mid-Atlantic drainage system. Rock Creek and the Anacostia River are
-the primary receiving water bodies for DC's urban stormwater discharges.
-
-### 2.2 Impervious Surface Analysis
-
-**DC-wide results (2025 data):**
-- Total DC area: 177.46 km²
-- Total impervious area: **72.52 km² (40.9%)**
-- Pervious area: 104.94 km² (59.1%)
-
-> This 40.9% imperviousness figure is a key characteristic of Washington DC's urban
-> hydrology. It represents the fraction of the city that generates essentially all
-> direct stormwater runoff. For comparison, pre-development imperviousness would have
-> been near zero; suburban development typically produces 25–40%; dense urban
-> environments exceed 50–70%.
-
-The impervious dataset contains 176 invalid geometries (repaired via make_valid()),
-suggesting minor topology issues in the source data that do not affect analysis integrity.
-
-### 2.3 Tree Canopy
-
-The DC GIS Urban Tree Canopy dataset provides pre-aggregated canopy percentages
-at the ward and ANC level for 2015 and 2020. Ward-level data is immediately usable.
-
-The combined impervious surface and tree canopy data allow a first-order land
-cover breakdown:
-- ~41% impervious
-- ~remainder includes canopy, lawns, parks, and other pervious surfaces
-
-A raster-based land cover product (NLCD or Chesapeake Bay Program land cover)
-would allow a more precise three-way breakdown (impervious / canopy / other pervious)
-and is recommended for the next analytical phase.
-
-### 2.4 Flood Exposure
-
-**FEMA Floodplains (2023):** 402 flood zone polygons covering the Potomac and
-Anacostia floodplains. This regulatory mapping primarily captures riverine and
-tidal flooding.
-
-**DOEE Integrated Flood Model (100-year scenario):** 8,618 features covering a
-substantially larger area than the FEMA mapping (~102 km² for the 100-year scenario
-vs ~7.3 km² for FEMA). The difference reflects DOEE's modelling of interior pluvial
-flooding — the dominant flooding mode in Washington DC's dense urban core.
-
-**Key distinction:**
-- FEMA mapping = regulatory floodplain (riverine/tidal focus)
-- DOEE integrated model = comprehensive urban flood risk (includes pluvial)
-
-The DOEE 1-year flood scenario (4,567 features, ~46 MB) is particularly significant:
-it identifies areas that flood repeatedly in ordinary storm events, representing
-the chronic flooding burden on DC residents.
-
-**Geometry note:** The DOEE flood model layers contained significant numbers of invalid
-geometries (100-year: 3,839; 1-year: 1,946; tidal: 2), all repaired by this pipeline.
-This indicates the layers require validation before use in precise area calculations.
-
-### 2.5 Stormwater Infrastructure
-
-| Infrastructure Type | Count | Notes |
-|---|---|---|
-| MS4 Outfalls | 587 | Points where MS4 stormwater discharges to surface water |
-| Storm Drains (DOEE) | 3,184 | DOEE-documented storm drain structures |
-| DOEE BMPs (Green Infrastructure) | 58,226 | All DOEE-tracked BMP installations |
-
-The 58,226 BMP installations represent a substantial green infrastructure investment.
-However:
-- Not all installations are equal in size or retention capacity
-- Geographic coverage is likely uneven
-- This inventory includes publicly funded and monitored sites; privately installed
-  BMPs may be undercounted
-
-The CSS/MS4 boundary is a critical geographic variable. Areas in the CSS service
-zone (central DC) produce combined sewer overflows during heavy rain; MS4 areas
-produce direct stormwater discharges. Any watershed or neighbourhood analysis must
-account for this distinction.
-
-### 2.6 Terrain and Drainage
-
-The USGS StreamStats 1-meter pipe-informed flow accumulation and flow direction
-rasters are exceptional products for this project. Key characteristics:
-
-- **Coverage:** DC and portions of MD/VA (6 HUC-12 watersheds)
-- **Resolution:** 1 m — the finest resolution available for DC hydrology
-- **Conditioning:** Informed by DC's stormwater pipe network (which is otherwise
-  not publicly available), making these rasters more accurate than standard
-  topography-only products for urban drainage analysis
-- **Flow direction raster:** Uses D8 power-of-2 encoding (1=E, 2=SE, ... 128=NE)
-- **Flow accumulation:** Spans 7+ orders of magnitude; log-transform recommended
-  for visualization
-
-These rasters are immediately usable in QGIS for hillshade-style visualization
-and to support understanding of DC's drainage pathways.
+| Raster | File | Dimensions | Key stats |
+|---|---|---|---|
+| LiDAR DEM | demaoi.tif (7.28 GB) | 44,419 × 40,709 | Elevation −2.87 to 172.59 m; 41.4% valid |
+| Flow Accumulation | Cat.tif (117 MB) | 44,419 × 40,709 | D8 method; pipe-network conditioned |
+| Flow Direction | Fdr.tif (361 MB) | 44,419 × 40,709 | D8 encoding: 1,2,4,8,16,32,64,128 |
 
 ---
 
 ## 3. Data Compatibility Assessment
 
-### 3.1 Easily Integrated Layers
+### 3.1 Easily integrated
 
-These datasets share compatible CRS, geographic coverage, and temporal vintage:
+- DC Boundary + Watersheds + Subwatersheds: same source, clean geometries
+- Impervious 2025 + Watersheds: spatial intersection works (confirmed)
+- Stormwater layers: consistent spatial coverage, clean
+- FEMA + DOEE flood layers: spatially compatible; zone semantics differ
 
-| Group | Layers | Integration approach |
-|---|---|---|
-| Watershed analysis | DC Boundary + Watersheds + Subwatersheds | Spatial join / clip — straightforward |
-| Hydrography | DC streams + NHD flowlines + Waterbodies | Layer overlay — different scale/detail |
-| Sewer system | CSS area + MS4 area + sewersheds | Direct overlay — complementary |
-| Flood hazard | FEMA 2023 + DOEE Flood Model | Layer comparison — requires zone-code alignment |
-| Infrastructure | Outfalls + storm drains + BMPs | Spatial analysis within watershed units |
+### 3.2 Requires care
 
-### 3.2 Datasets Requiring Careful Handling
-
-| Dataset | Issue | Approach |
-|---|---|---|
-| Impervious Surface 2025 (249K polygons) | Very large; slow for polygon-on-polygon intersection | Rasterize to 1-m or 5-m grid for analysis; keep polygons for QGIS display |
-| DOEE Flood Model (100yr, 1yr) | 1,946–3,839 invalid geometries | Repaired; re-validate before each use |
-| Impervious 2021 vs 2023 vs 2025 | Minor mapping updates vs land-cover change | Do not assume identical classification methodology; treat differences as incremental |
-| NHD vs DC Hydrography | Different source, scale, and vintage | Use DC hydrography for DC-specific analysis; NHD for regional context |
-| USGS HUC-10 vs DOEE Watersheds | Different boundary delineations | DOEE boundaries more appropriate for DC; HUC-10 for regional comparison |
-
-### 3.3 Incompatible or Problematic Combinations
-
-| Combination | Problem |
+| Combination | Issue |
 |---|---|
-| Any layer + LiDAR DEM | DEM not yet downloaded; raster-vector alignment requires CRS reconciliation |
-| Impervious polygons + Flood model polygons | Both large; overlay is computationally expensive; raster approach preferred |
-| Tree canopy (ward-level) + Impervious (polygon) | Different geographic units; requires areal interpolation or common zonal unit |
+| Impervious polygons + clip operations | Very large dataset; always use `geometry.area` after clipping, never pre-existing area attribute |
+| FEMA flood layer | Must filter by FLD_ZONE (A, AE) to get SFHA; full layer includes non-hazard Zone X |
+| DOEE flood model geometries | 1,946–3,839 invalid geometries repaired per analysis run; source data quality limitation |
+| Impervious 2021 vs 2023 vs 2025 | Minor mapping updates vs land-cover change unknown; don't assume 1:1 comparability |
 
 ---
 
-## 4. Important Geographic Patterns
+## 4. QGIS Readiness
 
-1. **Anacostia watershed is likely more impervious than Rock Creek.** The Anacostia
-   watershed is more densely developed and historically received less investment in
-   stormwater management. This pattern will be confirmed in the impervious-by-watershed
-   analysis.
+QGIS 3.44 is installed. Three export GeoPackages are ready:
 
-2. **CSS zone boundary is a major spatial divide.** The combined sewer area covers
-   the older, denser urban core. Green infrastructure installations and stormwater
-   management requirements differ between CSS and MS4 zones.
-
-3. **DOEE integrated flood model extends well beyond FEMA mapping.** The gap between
-   FEMA regulatory mapping and DOEE's pluvial flood modelling is likely to be
-   politically and technically significant.
-
-4. **Green infrastructure (BMP) density varies spatially.** Whether green infrastructure
-   is concentrated in the CSS zone (where overflow risk is highest) or distributed
-   more broadly is an important analytical question for the second phase.
-
-5. **Flow accumulation raster reveals buried drainage.** Even without a historical
-   map, the USGS flow accumulation raster shows drainage patterns that sometimes
-   do not correspond to visible surface water — potentially reflecting where buried
-   streams still influence subsurface drainage.
-
----
-
-## 5. Technical Problems Encountered
-
-| Problem | Resolution | Impact |
+| File | Layers | Notes |
 |---|---|---|
-| Impervious surface 249K features too large for API pagination initially | Allowed the full download (367 MB GeoJSON); processing via GeoPandas and GPKG export | Minimal; data fully acquired |
-| USGS WBD HUC-12 service returns HTTP 500 for GeoJSON format | Documented; HUC-12 needs manual GPKG download from USGS National Map | Low; DOEE subwatersheds serve same analytical purpose for DC |
-| DOEE flood model geometries: thousands of invalid polygons | Repaired with shapely make_valid() | Low; repaired in pipeline |
-| PowerShell inline Python string quoting issues | Switched to .py script files for all Python operations | None; workaround used consistently |
-| `contextily` not installed in dev environment | Installed via conda | Resolved |
+| `invisible_river_basemaps.gpkg` | DC boundary, watersheds (3 levels), HUC-8/10/12, streams, waterbodies, NHD | Ready for QGIS |
+| `invisible_river_stormwater.gpkg` | CSS/MS4 areas, sewersheds, outfalls, storm drains, BMPs | Ready for QGIS |
+| `invisible_river_flood.gpkg` | FEMA all zones + SFHA filtered (2016/2023), DOEE 1yr/100yr, tidal, surge | SFHA-filtered layers now included |
+
+Additional QGIS-ready files in `data/raw/elevation/`:
+- `cat_tif/Cat.tif` — 1-m flow accumulation raster
+- `fdr_tif/Fdr.tif` — 1-m flow direction raster
+- `dem_tif/demaoi.tif` — 1-m LiDAR DEM (7.28 GB; large but loadable in QGIS)
+
+The QGIS learning exercise is at `docs/QGIS_LEARNING_EXERCISE.md`.
 
 ---
 
-## 6. QGIS Readiness
+## 5. Notebooks
 
-QGIS 3.44 is installed. Three export GeoPackages are ready for QGIS loading:
-
-| GeoPackage | Layers | Purpose |
+| Notebook | Content | Status |
 |---|---|---|
-| `invisible_river_basemaps.gpkg` | boundary, watersheds, subwatersheds, HUC-8, HUC-10, streams, waterbodies, NHD | Foundation map layers |
-| `invisible_river_stormwater.gpkg` | CSS/MS4 areas, sewersheds, outfalls, storm drains, BMPs | Infrastructure analysis |
-| `invisible_river_flood.gpkg` | FEMA floodplains (2016/2020/2023), DOEE flood model (1yr/100yr), tidal, storm surge, CRS | Flood hazard analysis |
-
-The impervious surface GPKG (`impervious_2025.gpkg`, 249K features) is in
-`data/processed/` and can be loaded in QGIS but requires scale-dependent
-rendering settings due to its size.
-
-The 1-m rasters (Cat.tif, Fdr.tif) are ready for QGIS loading from
-`data/raw/elevation/`.
-
-A 10-exercise QGIS learning guide is at `docs/QGIS_LEARNING_EXERCISE.md`.
+| `01_environment_and_data_inventory.ipynb` | Environment, package versions, data catalog | Exists |
+| `02_watersheds_and_hydrology.ipynb` | Watershed inspection, hydrography | Exists |
+| `03_impervious_surfaces.ipynb` | Corrected imperviousness analysis | Exists |
+| *04 (canopy)* | Tree canopy, land cover raster analysis | **Missing — planned for Phase 2** |
+| `05_stormwater_and_sewer.ipynb` | CSS/MS4, outfalls, BMP inventory | Exists |
+| *06 (historical)* | Historical waterways | **Missing — deferred pending source data** |
+| `07_flood_exposure.ipynb` | Corrected flood hazard analysis | Exists |
+| `08_integrated_eda.ipynb` | Cross-layer EDA, feasibility | Exists |
 
 ---
 
-## 7. Recommended Analytical Scope (Phase 2)
+## 6. Technical Issues and Resolutions
 
-### High-priority analytical questions
-
-1. **Which DC watershed is most impervious?** (Analytically ready now)
-   - Cross-tabulate impervious surface area by major watershed and subwatershed
-
-2. **Is green infrastructure concentrated in the right places?**
-   - Spatial join of BMPs to CSS/MS4 areas and watersheds
-   - Compare BMP density to impervious surface density per unit area
-
-3. **Where does the DOEE flood model diverge from FEMA?**
-   - Spatial difference of DOEE 100yr vs FEMA floodplain polygons
-   - Identify areas with DOEE-mapped flood risk not in FEMA regulatory zone
-
-4. **What is the land cover composition by watershed?**
-   - Requires Chesapeake Bay Program land cover (1-m) or NLCD
-   - Combine impervious, canopy, and other pervious fractions
-
-5. **How has imperviousness changed 2021–2025?**
-   - Compare three editions of impervious data
-   - All three editions are downloaded and ready
-
-### Items deferred to later phases
-
-- Historical buried waterway reconstruction (requires manual research and digitizing)
-- CSO overflow records and event-based flood analysis (data access issues)
-- LiDAR DEM terrain visualization (download and processing)
-- Full HUC-12 watershed delineation
-- Raster-based impervious surface analysis (rasterization step needed)
-
----
-
-## 8. Recommended Atlas Layer Architecture
-
-### Thematic layer groups for Leaflet
-
-| Group | Layers | Scale |
+| Issue | Phase | Resolution |
 |---|---|---|
-| **Watershed Geography** | DC Watersheds, Subwatersheds, HUC-10, HUC-8 | City + Regional |
-| **Hydrology** | Hydrography (streams), Waterbodies, NHD Flowlines | City |
-| **Impervious Surfaces** | Aggregated impervious by subwatershed (choropleth) | City |
-| **Urban Tree Canopy** | Canopy % by ward/ANC (choropleth) | City |
-| **Sewer System** | CSS area, MS4 area, sewersheds | City |
-| **Stormwater Infrastructure** | Outfalls, storm drains | Neighbourhood |
-| **Green Infrastructure** | DOEE BMPs (points, clustered at city scale) | City + Neighbourhood |
-| **Flood Hazard** | FEMA floodplain, DOEE integrated model, tidal hazard | City |
-| **Historical Context** | Historical waterway alignments (future) | City |
-
-### Notes on Leaflet preparation
-- The 249K impervious polygon layer is too large for direct Leaflet use; replace
-  with a raster tile or aggregated choropleth at the subwatershed level
-- DOEE BMP points (58K) should be clustered for city-scale views
-- All export GeoJSONs should use WGS-84 (already the case)
-- Geometry simplification (5m tolerance) is appropriate for city-scale layers
+| Pre-clip area bug in flood and impervious analyses | Phase 1 | Fixed: use `geometry.area` after `gpd.clip()` |
+| FEMA area reported as "7.3 km²" (was file size in MB) | Phase 1 | Corrected: SFHA = 30.79 km² |
+| DOEE 100yr flood area reported as "102 km²" | Phase 1 | Corrected: 51.16 km² |
+| Flow direction values reported as 1–12 | Phase 1 | Fixed: use `Resampling.nearest` for categorical rasters |
+| HUC-12 service returning HTTP 500 | Phase 1 | Resolved: regional GPKG acquired manually |
+| DEM not integrated | Phase 1 | Resolved: downloaded manually; hillshade generated |
+| dataset_catalog.md referenced but missing | Phase 1 | Created: `docs/dataset_catalog.md` |
+| Manual downloads absent from acquisition log | Phase 1 | Resolved: 4 entries added (Cat.tif, Fdr.tif, DEM, WBD GPKG) |
 
 ---
 
-## 9. Prioritized Implementation Roadmap
+## 7. Recommended Next Phase
 
-### Immediate next steps (ready to execute)
+### Immediate priorities (Phase 2a)
 
-| Priority | Task |
-|---|---|
-| 1 | Complete terrain analysis (Cat.tif + Fdr.tif maps) |
-| 2 | Run export pipeline (`src/export/prepare_exports.py`) after all analyses complete |
-| 3 | Manual download: HUC-12 (USGS WBD Region 02 GPKG, 430 MB) |
-| 4 | Manual download: LiDAR DEM (USGS ScienceBase, 1.52 GB) |
-| 5 | QGIS hands-on exercises using `docs/QGIS_LEARNING_EXERCISE.md` |
+1. **Create Notebook 04 (Canopy and Land Cover):** Tree canopy column inspection,
+   temporal comparison 2015 vs 2020, relationship to imperviousness.
+2. **Acquire NLCD or Chesapeake Bay Program 1-m land cover** for complete three-way
+   breakdown (impervious / tree canopy / other pervious).
+3. **Investigate DOEE flood model methodology** to understand whether the SFHA gap
+   (51.16 − 30.79 = 20.4 km²) is primarily pluvial, riverine, or tidal.
+4. **Historical waterway mapping:** Download USGS Historical Topo GeoTIFFs from TopoView
+   (1892, 1901 editions) and begin QGIS overlay exercise.
 
-### Phase 2 analytical work
+### Phase 2b
 
-| Priority | Task |
-|---|---|
-| 1 | Rasterize impervious surface 2025 for fast zonal analysis |
-| 2 | Acquire Chesapeake Bay Program 1-m land cover for DC |
-| 3 | Build impervious-by-watershed map with ward comparison |
-| 4 | Build green infrastructure coverage analysis |
-| 5 | Flood exposure: overlay DOEE vs FEMA differences |
-| 6 | Historical waterway research (Library of Congress, DOEE archives) |
-
-### Phase 3: Atlas construction
-
-| Priority | Task |
-|---|---|
-| 1 | Leaflet application skeleton |
-| 2 | Tile layer preparation for large rasters |
-| 3 | Interactive watershed comparison |
-| 4 | Historical overlay integration |
-| 5 | Quarto Field Note document |
-
----
-
-## 10. Completed Work vs Proposed Work
-
-### ✅ Completed in this phase
-
-- Full repository structure with modular Python pipeline
-- 57 raw data files acquired (~2.3 GB)
-- Watershed analysis: 3 major basins characterised, 188 subwatersheds profiled
-- Impervious surface analysis: DC-wide total (40.9%) and by-watershed breakdown
-- Flood hazard analysis: FEMA + DOEE + tidal layers loaded, characterised, and geometries repaired
-- Stormwater infrastructure inventory: CSS/MS4 areas, outfalls, storm drains, 58K BMPs
-- Tree canopy summary: ward and ANC-level data for 2015 and 2020
-- Terrain rasters: flow accumulation (116 MB) and flow direction (360 MB) from USGS StreamStats
-- 3 export GeoPackages for QGIS use
-- 6 Jupyter notebooks with analysis documentation
-- 4+ preliminary maps
-- 5+ analytical tables
-- Reusable processing pipeline (downloader, inspector, spatial processing, catalog)
-- Dataset catalog in Markdown (`docs/dataset_catalog.md`)
-- QGIS learning exercise guide (`docs/QGIS_LEARNING_EXERCISE.md`)
-- `.gitignore` and `requirements.txt` / `environment.yml`
-
-### 📋 Proposed for Phase 2
-
-- Raster-based impervious surface analysis
-- Chesapeake Bay Program land cover acquisition and processing
-- HUC-12 manual download and integration
-- LiDAR DEM download, hillshade generation, and terrain visualization
-- Historical waterway research and digitizing (if feasible)
-- CSO overflow data acquisition (may require FOIA)
-- Leaflet atlas development
-- Quarto Field Note document
-
----
-
-*Report generated by the project data and analysis pipeline.*  
-*All statistics derived from primary source data; no values fabricated or estimated.*  
-*Data vintages: Impervious 2025, Flood 2023, Canopy 2020, Hydrography current.*
+1. BMP spatial analysis: compare BMP density in CSS vs MS4 service areas.
+2. Impervious rasterization for faster analysis.
+3. Georeference Boschke 1861 map; digitize Tiber Creek alignment.
+4. Flood model component investigation (contact DOEE for model documentation).

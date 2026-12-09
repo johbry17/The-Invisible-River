@@ -1,0 +1,15 @@
+metric,value,source
+DC impervious surface area (km²),72.517,DOEE Impervious Surface 2025 / DC GIS
+DC impervious percentage (%),40.9,DOEE Impervious Surface 2025 / DC GIS
+Impervious % — Anacostia River,46.8,DOEE Impervious Surface 2025 / DC GIS
+Impervious % — Rock Creek,39.7,DOEE Impervious Surface 2025 / DC GIS
+Impervious % — Potomac River,37.8,DOEE Impervious Surface 2025 / DC GIS
+Number of major watersheds,3.0,DOEE DC Watersheds
+Number of TMDL subwatersheds,188.0,DOEE DC Subwatersheds
+Features — Combined Sewer System Area,1.0,DC GIS / DOEE
+Features — CSS Sewershed,162.0,DC GIS / DOEE
+Features — MS4 Area,1.0,DC GIS / DOEE
+Features — MS4 Sewershed,556.0,DC GIS / DOEE
+Features — MS4 Outfalls,587.0,DC GIS / DOEE
+Features — Storm Drains (DOEE),3177.0,DC GIS / DOEE
+Features — DOEE Best Management Practices (Green Infrastructure),58226.0,DC GIS / DOEE

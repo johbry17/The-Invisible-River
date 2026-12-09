@@ -72,7 +72,9 @@ def compute_watershed_imperviousness(
 
     # --- DC-wide total ---
     dc_area_km2 = dc_boundary.to_crs(DC_CRS).geometry.area.sum() / 1e6
-    total_imp_km2 = imp["area_km2"].sum()
+    # Use geometry.area on the already-projected GeoDataFrame, not the pre-existing
+    # area_km2 attribute (which may have been computed in a different CRS context).
+    total_imp_km2 = imp.geometry.area.sum() / 1e6
     rows.append({
         "unit": "Washington DC (total)",
         "level": "DC",
@@ -90,9 +92,11 @@ def compute_watershed_imperviousness(
         ws_geom = gpd.GeoDataFrame([ws_row], crs=DC_CRS)
         ws_area = ws_row.geometry.area / 1e6
 
-        # Clip impervious to this watershed
+        # Clip impervious to this watershed.
+        # Use post-clip geometry area; the pre-existing area_km2 attribute carries
+        # the original unclipped polygon area and must NOT be summed after clipping.
         clipped = gpd.clip(imp, ws_geom)
-        imp_area = clipped["area_km2"].sum()
+        imp_area = clipped.geometry.area.sum() / 1e6
 
         rows.append({
             "unit": ws_name,
@@ -113,7 +117,8 @@ def compute_watershed_imperviousness(
         sub_area = sub_row.geometry.area / 1e6
 
         clipped = gpd.clip(imp, sub_geom)
-        imp_area = clipped["area_km2"].sum()
+        # Post-clip geometry area; pre-existing area_km2 is the full polygon area.
+        imp_area = clipped.geometry.area.sum() / 1e6
 
         rows.append({
             "unit": sub_name,

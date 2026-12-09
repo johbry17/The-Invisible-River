@@ -1,193 +1,193 @@
 unit,level,total_area_km2,impervious_km2,impervious_pct
 Washington DC (total),DC,177.46,72.517,40.9
-Anacostia River,Major watershed,74.35,34.762,46.8
-Rock Creek,Major watershed,39.41,15.634,39.7
-Potomac River,Major watershed,63.7,24.054,37.8
-Anacostia River,Subwatershed,0.003,0.0939,3337.6
-Rock Creek,Subwatershed,0.002,0.0272,1442.3
-Rock Creek,Subwatershed,0.002,0.0207,1051.4
-Potomac River,Subwatershed,0.003,0.0307,911.1
-Potomac River,Subwatershed,0.012,0.0964,824.3
-Anacostia River / Ridge,Subwatershed,0.016,0.1061,668.5
-Potomac River,Subwatershed,0.015,0.0993,648.4
-Anacostia River,Subwatershed,0.017,0.1108,642.8
-Anacostia River / Benning-ECap,Subwatershed,0.01,0.0579,571.4
-Anacostia River / Northwest Anacostia,Subwatershed,0.003,0.0142,553.8
-Potomac River,Subwatershed,0.02,0.0983,490.5
-Anacostia River,Subwatershed,0.024,0.1105,461.8
-Anacostia River / Northwest Anacostia,Subwatershed,0.013,0.0483,379.1
-Potomac River,Subwatershed,0.005,0.0177,368.7
-Anacostia River / Naylor,Subwatershed,0.01,0.0365,368.4
-Rock Creek,Subwatershed,0.004,0.0157,354.1
-Potomac River,Subwatershed,0.02,0.0595,301.4
-Anacostia River / Northwest Anacostia,Subwatershed,0.025,0.0747,295.7
-Anacostia River,Subwatershed,0.033,0.0956,290.5
-Rock Creek,Subwatershed,0.008,0.0237,285.8
-Potomac River,Subwatershed,0.041,0.1136,276.0
-Anacostia River / Suitland-Stickfoot,Subwatershed,0.005,0.014,275.7
-Rock Creek,Subwatershed,0.01,0.0273,275.2
-Potomac River,Subwatershed,0.031,0.0853,274.0
-Rock Creek,Subwatershed,0.007,0.0186,271.1
-Potomac River,Subwatershed,0.039,0.1018,263.9
-Potomac River,Subwatershed,0.008,0.0206,247.5
-Anacostia River / Suitland-Stickfoot,Subwatershed,0.009,0.0219,246.5
-Rock Creek,Subwatershed,0.01,0.0252,240.7
-Anacostia River,Subwatershed,0.121,0.2769,228.9
-Potomac River,Subwatershed,0.053,0.1177,221.3
-Anacostia River / Northwest Anacostia,Subwatershed,0.116,0.2527,218.0
-Rock Creek,Subwatershed,0.004,0.0083,211.8
-Anacostia River,Subwatershed,0.064,0.1355,211.8
-Anacostia River / Northwest Anacostia,Subwatershed,0.039,0.0813,210.0
-Anacostia River,Subwatershed,0.08,0.1648,206.0
-Rock Creek,Subwatershed,0.008,0.0164,200.4
-Potomac River,Subwatershed,0.048,0.0964,200.0
-Anacostia River / Benning-ECap,Subwatershed,0.092,0.1769,193.2
-Anacostia River / Suitland-Stickfoot,Subwatershed,0.01,0.0188,184.7
-Anacostia River,Subwatershed,0.043,0.0794,182.7
-Anacostia River / Benning-ECap,Subwatershed,0.047,0.0837,178.8
-Rock Creek,Subwatershed,0.008,0.0138,167.8
-Anacostia River,Subwatershed,0.067,0.1106,165.5
-Anacostia River / Northwest Anacostia,Subwatershed,0.013,0.0209,161.7
-Rock Creek,Subwatershed,0.013,0.0213,159.8
-Potomac River / Mill Creek,Subwatershed,0.003,0.0045,158.1
-Rock Creek,Subwatershed,0.02,0.0293,149.6
-Anacostia River / Northwest Anacostia,Subwatershed,0.009,0.0128,145.2
-Anacostia River / Northwest Anacostia,Subwatershed,0.028,0.0401,144.5
-Anacostia River / Northwest Anacostia,Subwatershed,0.082,0.1182,144.2
-Rock Creek,Subwatershed,0.036,0.0512,143.7
-Rock Creek,Subwatershed,0.002,0.0034,138.0
-Potomac River,Subwatershed,0.096,0.1231,128.9
-Anacostia River,Subwatershed,0.053,0.0666,126.6
-Potomac River,Subwatershed,0.079,0.0988,125.8
-Rock Creek,Subwatershed,0.004,0.0055,123.3
-Anacostia River,Subwatershed,0.105,0.1285,121.8
-Potomac River,Subwatershed,0.007,0.0085,118.2
-Rock Creek,Subwatershed,0.023,0.0275,117.5
-Anacostia River / Suitland-Stickfoot,Subwatershed,0.026,0.0301,114.3
-Potomac River,Subwatershed,0.024,0.0263,112.0
-Anacostia River,Subwatershed,0.259,0.2807,108.5
-Rock Creek,Subwatershed,0.014,0.0145,104.3
-Rock Creek,Subwatershed,0.021,0.021,102.1
-Rock Creek,Subwatershed,0.028,0.0287,101.2
-Rock Creek,Subwatershed,0.019,0.0195,101.0
-Potomac River / To Little Falls,Subwatershed,0.016,0.0156,97.6
-Rock Creek,Subwatershed,0.01,0.0094,95.7
-Anacostia River / Northwest Anacostia,Subwatershed,0.211,0.2021,95.7
-Potomac River / To Little Falls,Subwatershed,0.028,0.0263,95.2
-Rock Creek,Subwatershed,0.006,0.0058,92.8
-Rock Creek,Subwatershed,0.044,0.0389,89.1
-Anacostia River / Suitland-Stickfoot,Subwatershed,0.153,0.1335,87.5
-Rock Creek,Subwatershed,0.041,0.0357,87.4
-Anacostia River / Suitland-Stickfoot,Subwatershed,0.007,0.0061,85.5
-Rock Creek,Subwatershed,0.138,0.1176,85.3
-Anacostia River,Subwatershed,0.037,0.0313,85.3
-Rock Creek,Subwatershed,0.02,0.0166,81.4
-Anacostia River / To MD - Anacostia,Subwatershed,0.025,0.0203,80.1
-Rock Creek,Subwatershed,0.38,0.2982,78.5
-Potomac River,Subwatershed,0.003,0.0024,77.9
-Rock Creek,Subwatershed,6.488,5.0314,77.5
-Potomac River,Subwatershed,5.549,4.287,77.3
-Potomac River / To Little Falls,Subwatershed,0.09,0.0687,76.7
-Potomac River / Oxon Cove,Subwatershed,0.245,0.1851,75.4
-Anacostia River / Benning-ECap,Subwatershed,0.08,0.0602,75.3
-Anacostia River / Suitland-Stickfoot,Subwatershed,0.163,0.1227,75.1
-Potomac River / Mill Creek,Subwatershed,0.039,0.0295,74.8
-Anacostia River / Suitland-Stickfoot,Subwatershed,0.037,0.0271,73.9
-Anacostia River / Ridge,Subwatershed,0.507,0.3662,72.2
-Potomac River / To Little Falls,Subwatershed,0.384,0.2762,71.9
-Anacostia River / Sligo Creek,Subwatershed,0.148,0.1013,68.6
-Anacostia River,Subwatershed,0.289,0.1924,66.6
-Anacostia River,Subwatershed,27.873,18.5494,66.5
-Potomac River / Mill Creek,Subwatershed,0.057,0.0381,66.3
-Rock Creek,Subwatershed,0.005,0.0032,65.1
-Potomac River / To Little Falls,Subwatershed,0.044,0.028,64.1
-Anacostia River / To MD - Anacostia,Subwatershed,0.184,0.117,63.6
-Anacostia River / Naylor,Subwatershed,0.52,0.331,63.6
-Anacostia River / Suitland-Stickfoot,Subwatershed,0.022,0.014,63.0
-Rock Creek,Subwatershed,0.018,0.011,61.8
-Anacostia River / Sligo Creek,Subwatershed,0.478,0.2952,61.8
-Anacostia River / Suitland-Stickfoot,Subwatershed,0.068,0.0417,61.3
-Potomac River,Subwatershed,1.303,0.7918,60.8
-Rock Creek,Subwatershed,0.029,0.0175,60.5
-Anacostia River / Sligo Creek,Subwatershed,0.036,0.0214,60.2
-Potomac River,Subwatershed,0.064,0.0382,59.9
-Potomac River,Subwatershed,0.036,0.0215,59.8
-Rock Creek,Subwatershed,0.959,0.569,59.4
-Rock Creek,Subwatershed,0.154,0.0905,58.8
-Rock Creek,Subwatershed,0.178,0.1044,58.8
-Potomac River,Subwatershed,0.416,0.2437,58.6
-Anacostia River / Sligo Creek,Subwatershed,0.063,0.0368,58.4
-Anacostia River / Sligo Creek,Subwatershed,0.057,0.0333,58.2
-Rock Creek / Piney Branch,Subwatershed,9.565,5.4566,57.0
-Klingle Valley Run,Subwatershed,0.695,0.3915,56.3
-Fort Stanton Tributary,Subwatershed,1.12,0.6312,56.3
-Anacostia River / Sligo Creek,Subwatershed,0.193,0.1074,55.7
-Potomac River / Mill Creek,Subwatershed,0.064,0.0353,55.3
-Anacostia River / Benning-ECap,Subwatershed,3.411,1.8481,54.2
-Potomac River,Subwatershed,0.016,0.0087,54.2
-Fort Chaplin Tributary,Subwatershed,1.179,0.6377,54.1
-Anacostia River / To MD - Anacostia,Subwatershed,0.022,0.0115,53.4
-Potomac River / Mill Creek,Subwatershed,0.047,0.0252,53.3
-Washington Ship Channel,Subwatershed,3.373,1.7897,53.1
-Rock Creek,Subwatershed,0.039,0.0205,53.0
-Soapstone Creek,Subwatershed,2.09,1.0865,52.0
-Normanstone Creek,Subwatershed,0.881,0.4544,51.6
-Potomac River / To Little Falls,Subwatershed,0.098,0.0506,51.5
-Luzon Branch,Subwatershed,2.604,1.3381,51.4
-Anacostia River / Suitland-Stickfoot,Subwatershed,0.11,0.0567,51.3
-Rock Creek,Subwatershed,0.183,0.0938,51.2
-Texas Avenue Tributary,Subwatershed,1.009,0.5137,50.9
-Anacostia River / Suitland-Stickfoot,Subwatershed,2.516,1.2371,49.2
-Potomac River,Subwatershed,0.637,0.3114,48.9
-Fort Davis Tributary,Subwatershed,0.947,0.4567,48.2
-Hickey Run,Subwatershed,4.467,2.1458,48.0
-Rock Creek,Subwatershed,0.398,0.1888,47.5
-Potomac River / Mill Creek,Subwatershed,2.874,1.3615,47.4
-Tidal Basin,Subwatershed,1.658,0.7847,47.3
-Watts Branch - Upper,Subwatershed,3.433,1.5886,46.3
-Rock Creek,Subwatershed,0.109,0.0501,46.1
-Rock Creek,Subwatershed,0.064,0.0291,45.6
-Northwest Branch,Subwatershed,8.046,3.5963,44.7
-Oxon Run,Subwatershed,8.786,3.9291,44.7
-Piney Branch,Subwatershed,0.643,0.2848,44.3
-Melvin Hazen Valley Branch,Subwatershed,0.705,0.3107,44.0
-Potomac River,Subwatershed,0.026,0.0113,42.8
-Potomac River,Subwatershed,0.009,0.0037,42.7
-Foundry Branch,Subwatershed,4.591,1.945,42.4
-Rock Creek,Subwatershed,0.111,0.047,42.2
-Potomac River / Unknown Creek to Little Falls,Subwatershed,0.155,0.0656,42.2
-Watts Branch - Lower,Subwatershed,1.662,0.7017,42.2
-C & O Canal,Subwatershed,2.481,1.0419,42.0
-Pope Branch,Subwatershed,1.135,0.4615,40.7
-Anacostia River / Suitland-Stickfoot,Subwatershed,1.232,0.4815,39.1
-Anacostia River / To MD - Anacostia,Subwatershed,0.735,0.2824,38.4
-Blagden Run,Subwatershed,0.825,0.3159,38.3
-Rock Creek,Subwatershed,0.048,0.018,37.8
-Rock Creek,Subwatershed,0.008,0.0031,37.7
-Broad Branch,Subwatershed,4.648,1.7483,37.6
-Nash Run,Subwatershed,1.911,0.7177,37.6
-Fenwick Branch,Subwatershed,0.894,0.3298,36.9
-Portal Branch,Subwatershed,0.289,0.1065,36.8
-Rock Creek,Subwatershed,0.255,0.0926,36.4
-Kingman Lake,Subwatershed,2.795,0.9989,35.7
-Anacostia River,Subwatershed,3.688,1.2939,35.1
-Rock Creek,Subwatershed,0.094,0.0329,34.9
-Dalecarlia Tributary,Subwatershed,1.094,0.3756,34.3
-Dumbarton Oaks,Subwatershed,0.551,0.1875,34.0
-Rock Creek,Subwatershed,0.014,0.0045,31.9
-Lower Beaverdam Creek,Subwatershed,0.13,0.041,31.5
-Rock Creek,Subwatershed,0.008,0.0025,31.2
-Rock Creek,Subwatershed,1.492,0.4441,29.8
-Battery Kemble Creek,Subwatershed,0.937,0.2761,29.5
-Milkhouse Run,Subwatershed,0.267,0.0722,27.0
-Pinehurst Branch,Subwatershed,1.818,0.4429,24.4
-Bingham Run,Subwatershed,0.674,0.1503,22.3
-Potomac River,Subwatershed,12.696,2.7705,21.8
-Anacostia River,Subwatershed,4.312,0.9172,21.3
-Rock Creek,Subwatershed,0.01,0.0019,19.7
-Rock Creek,Subwatershed,0.068,0.0095,13.9
-Fort Dupont Tributary,Subwatershed,1.656,0.2245,13.6
-Rock Creek,Subwatershed,0.024,0.0025,10.6
-Potomac River,Subwatershed,6.39,0.5378,8.4
-Rock Creek,Subwatershed,4.0,0.3045,7.6
-Potomac River,Subwatershed,2.535,0.147,5.8
+Anacostia River,Major watershed,74.35,33.982,45.7
+Rock Creek,Major watershed,39.41,15.221,38.6
+Potomac River,Major watershed,63.7,23.295,36.6
+Anacostia River,Subwatershed,0.003,0.0028,99.9
+Potomac River,Subwatershed,0.012,0.0117,99.9
+Anacostia River / Northwest Anacostia,Subwatershed,0.009,0.0088,99.3
+Anacostia River / Naylor,Subwatershed,0.01,0.0098,99.0
+Rock Creek,Subwatershed,0.002,0.0018,94.7
+Anacostia River / Northwest Anacostia,Subwatershed,0.116,0.1098,94.7
+Rock Creek,Subwatershed,0.004,0.0037,94.4
+Potomac River,Subwatershed,0.003,0.003,88.2
+Anacostia River / Benning-ECap,Subwatershed,0.047,0.0404,86.4
+Anacostia River,Subwatershed,0.064,0.0541,84.7
+Potomac River,Subwatershed,0.02,0.0163,82.6
+Anacostia River / Northwest Anacostia,Subwatershed,0.013,0.0104,82.0
+Potomac River,Subwatershed,0.079,0.0631,80.4
+Anacostia River,Subwatershed,0.037,0.0282,76.8
+Rock Creek,Subwatershed,0.008,0.0063,76.3
+Anacostia River / Northwest Anacostia,Subwatershed,0.013,0.0098,75.5
+Anacostia River,Subwatershed,0.121,0.0898,74.2
+Anacostia River / Northwest Anacostia,Subwatershed,0.039,0.0281,72.6
+Anacostia River / Northwest Anacostia,Subwatershed,0.211,0.1532,72.5
+Rock Creek,Subwatershed,6.488,4.6525,71.7
+Anacostia River,Subwatershed,0.067,0.0479,71.6
+Rock Creek,Subwatershed,0.008,0.0058,71.4
+Potomac River,Subwatershed,5.549,3.7839,68.2
+Anacostia River / Northwest Anacostia,Subwatershed,0.003,0.0017,68.1
+Rock Creek,Subwatershed,0.002,0.0013,67.2
+Potomac River,Subwatershed,0.041,0.0272,66.0
+Rock Creek,Subwatershed,0.036,0.0232,65.1
+Anacostia River / Northwest Anacostia,Subwatershed,0.028,0.0179,64.4
+Potomac River / Mill Creek,Subwatershed,0.003,0.0018,63.5
+Anacostia River,Subwatershed,27.873,17.5882,63.1
+Rock Creek,Subwatershed,0.02,0.0124,63.1
+Anacostia River / Suitland-Stickfoot,Subwatershed,0.163,0.0993,60.8
+Rock Creek,Subwatershed,0.01,0.006,60.4
+Potomac River,Subwatershed,0.053,0.032,60.2
+Potomac River / To Little Falls,Subwatershed,0.09,0.0538,60.1
+Potomac River / To Little Falls,Subwatershed,0.384,0.2289,59.6
+Anacostia River / Northwest Anacostia,Subwatershed,0.082,0.0489,59.6
+Anacostia River,Subwatershed,0.105,0.0621,58.9
+Anacostia River,Subwatershed,0.033,0.0192,58.2
+Potomac River / Oxon Cove,Subwatershed,0.245,0.1393,56.8
+Anacostia River / Suitland-Stickfoot,Subwatershed,0.005,0.0029,56.4
+Anacostia River,Subwatershed,0.024,0.0135,56.3
+Anacostia River / Suitland-Stickfoot,Subwatershed,0.026,0.0148,56.3
+Rock Creek,Subwatershed,0.38,0.2132,56.1
+Potomac River / To Little Falls,Subwatershed,0.028,0.0152,55.0
+Rock Creek / Piney Branch,Subwatershed,9.565,5.1511,53.9
+Potomac River / Mill Creek,Subwatershed,0.057,0.0309,53.9
+Rock Creek,Subwatershed,0.028,0.0153,53.9
+Anacostia River / Benning-ECap,Subwatershed,0.08,0.043,53.9
+Anacostia River / Sligo Creek,Subwatershed,0.478,0.2563,53.7
+Potomac River,Subwatershed,0.024,0.0125,53.1
+Rock Creek,Subwatershed,0.013,0.007,52.2
+Potomac River,Subwatershed,0.015,0.008,52.0
+Anacostia River / Sligo Creek,Subwatershed,0.148,0.0762,51.6
+Anacostia River,Subwatershed,0.08,0.0409,51.2
+Anacostia River / Northwest Anacostia,Subwatershed,0.025,0.0129,51.2
+Anacostia River / To MD - Anacostia,Subwatershed,0.025,0.0128,50.6
+Potomac River,Subwatershed,0.048,0.0243,50.4
+Anacostia River,Subwatershed,0.259,0.1288,49.8
+Anacostia River / Ridge,Subwatershed,0.507,0.2523,49.7
+Potomac River / Mill Creek,Subwatershed,0.039,0.0195,49.3
+Anacostia River / Benning-ECap,Subwatershed,3.411,1.6709,49.0
+Anacostia River,Subwatershed,0.289,0.14,48.5
+Rock Creek,Subwatershed,0.021,0.0099,48.3
+Rock Creek,Subwatershed,0.02,0.0098,47.9
+Anacostia River / Ridge,Subwatershed,0.016,0.0075,47.4
+Luzon Branch,Subwatershed,2.604,1.2293,47.2
+Rock Creek,Subwatershed,0.959,0.4481,46.7
+Potomac River,Subwatershed,1.303,0.6083,46.7
+Anacostia River / Sligo Creek,Subwatershed,0.057,0.0266,46.5
+Rock Creek,Subwatershed,0.041,0.019,46.5
+Anacostia River / Benning-ECap,Subwatershed,0.092,0.0425,46.4
+Potomac River / To Little Falls,Subwatershed,0.016,0.0074,46.3
+Anacostia River / Naylor,Subwatershed,0.52,0.2385,45.9
+Rock Creek,Subwatershed,0.023,0.0107,45.6
+Rock Creek,Subwatershed,0.002,0.0011,45.5
+Soapstone Creek,Subwatershed,2.09,0.9517,45.5
+Anacostia River / Suitland-Stickfoot,Subwatershed,0.153,0.0695,45.5
+Anacostia River / Sligo Creek,Subwatershed,0.063,0.0283,44.8
+Anacostia River,Subwatershed,0.017,0.0077,44.4
+Watts Branch - Upper,Subwatershed,3.433,1.5168,44.2
+Potomac River,Subwatershed,0.096,0.0422,44.2
+Potomac River,Subwatershed,0.005,0.0021,43.8
+Washington Ship Channel,Subwatershed,3.373,1.4764,43.8
+Fort Stanton Tributary,Subwatershed,1.12,0.4881,43.6
+Rock Creek,Subwatershed,0.008,0.0036,43.5
+Anacostia River / Suitland-Stickfoot,Subwatershed,0.007,0.0031,43.3
+Rock Creek,Subwatershed,0.018,0.0077,43.2
+Rock Creek,Subwatershed,0.044,0.0189,43.2
+Northwest Branch,Subwatershed,8.046,3.4734,43.2
+Potomac River / Mill Creek,Subwatershed,2.874,1.2371,43.0
+Rock Creek,Subwatershed,0.138,0.0589,42.7
+Anacostia River / Suitland-Stickfoot,Subwatershed,2.516,1.0749,42.7
+Potomac River / Mill Creek,Subwatershed,0.047,0.0201,42.6
+Anacostia River / To MD - Anacostia,Subwatershed,0.184,0.0782,42.5
+Potomac River,Subwatershed,0.02,0.0085,42.5
+Oxon Run,Subwatershed,8.786,3.7153,42.3
+Hickey Run,Subwatershed,4.467,1.8807,42.1
+Potomac River / To Little Falls,Subwatershed,0.098,0.0413,42.0
+Anacostia River / Sligo Creek,Subwatershed,0.193,0.0808,41.9
+Rock Creek,Subwatershed,0.154,0.0634,41.2
+Rock Creek,Subwatershed,0.398,0.1618,40.7
+Anacostia River / Sligo Creek,Subwatershed,0.036,0.0143,40.2
+Rock Creek,Subwatershed,0.004,0.0018,40.1
+Potomac River / To Little Falls,Subwatershed,0.044,0.017,39.0
+Normanstone Creek,Subwatershed,0.881,0.343,38.9
+Rock Creek,Subwatershed,0.014,0.0053,38.2
+Potomac River,Subwatershed,0.637,0.2426,38.1
+Texas Avenue Tributary,Subwatershed,1.009,0.3828,37.9
+Foundry Branch,Subwatershed,4.591,1.7342,37.8
+Anacostia River / Suitland-Stickfoot,Subwatershed,0.022,0.0083,37.4
+Klingle Valley Run,Subwatershed,0.695,0.2557,36.8
+Rock Creek,Subwatershed,0.004,0.0016,36.7
+Anacostia River / To MD - Anacostia,Subwatershed,0.022,0.0078,36.1
+Fort Chaplin Tributary,Subwatershed,1.179,0.4231,35.9
+Broad Branch,Subwatershed,4.648,1.6367,35.2
+Watts Branch - Lower,Subwatershed,1.662,0.584,35.1
+Fort Davis Tributary,Subwatershed,0.947,0.3286,34.7
+Nash Run,Subwatershed,1.911,0.6612,34.6
+Anacostia River / To MD - Anacostia,Subwatershed,0.735,0.2537,34.5
+C & O Canal,Subwatershed,2.481,0.8475,34.2
+Potomac River,Subwatershed,0.031,0.0107,34.2
+Anacostia River,Subwatershed,0.053,0.0179,34.0
+Blagden Run,Subwatershed,0.825,0.2796,33.9
+Rock Creek,Subwatershed,0.178,0.0601,33.8
+Melvin Hazen Valley Branch,Subwatershed,0.705,0.2352,33.3
+Potomac River,Subwatershed,0.008,0.0028,33.1
+Rock Creek,Subwatershed,0.109,0.0357,32.8
+Potomac River,Subwatershed,0.007,0.0024,32.7
+Fenwick Branch,Subwatershed,0.894,0.2858,32.0
+Rock Creek,Subwatershed,0.111,0.0357,32.0
+Potomac River,Subwatershed,0.039,0.0122,31.7
+Rock Creek,Subwatershed,0.183,0.0577,31.5
+Potomac River,Subwatershed,0.003,0.001,31.5
+Rock Creek,Subwatershed,0.048,0.015,31.4
+Anacostia River / Suitland-Stickfoot,Subwatershed,1.232,0.3871,31.4
+Portal Branch,Subwatershed,0.289,0.0889,30.7
+Potomac River,Subwatershed,0.009,0.0027,30.7
+Rock Creek,Subwatershed,0.008,0.0025,30.1
+Potomac River / Unknown Creek to Little Falls,Subwatershed,0.155,0.0465,29.9
+Pope Branch,Subwatershed,1.135,0.3383,29.8
+Potomac River,Subwatershed,0.064,0.019,29.7
+Piney Branch,Subwatershed,0.643,0.1903,29.6
+Rock Creek,Subwatershed,0.01,0.0029,29.5
+Rock Creek,Subwatershed,0.006,0.0018,29.2
+Kingman Lake,Subwatershed,2.795,0.8137,29.1
+Rock Creek,Subwatershed,0.01,0.003,28.8
+Rock Creek,Subwatershed,0.007,0.0019,28.4
+Anacostia River,Subwatershed,0.043,0.0122,28.0
+Dumbarton Oaks,Subwatershed,0.551,0.1533,27.8
+Rock Creek,Subwatershed,0.019,0.0053,27.6
+Anacostia River / Suitland-Stickfoot,Subwatershed,0.11,0.0304,27.5
+Tidal Basin,Subwatershed,1.658,0.4546,27.4
+Dalecarlia Tributary,Subwatershed,1.094,0.2962,27.1
+Anacostia River,Subwatershed,3.688,0.9945,27.0
+Anacostia River / Suitland-Stickfoot,Subwatershed,0.009,0.0024,27.0
+Rock Creek,Subwatershed,0.064,0.0166,26.0
+Potomac River,Subwatershed,0.036,0.0093,26.0
+Potomac River / Mill Creek,Subwatershed,0.064,0.0162,25.4
+Rock Creek,Subwatershed,0.029,0.0072,25.0
+Anacostia River / Suitland-Stickfoot,Subwatershed,0.01,0.0024,23.8
+Potomac River,Subwatershed,0.416,0.0947,22.8
+Anacostia River / Suitland-Stickfoot,Subwatershed,0.068,0.0153,22.5
+Battery Kemble Creek,Subwatershed,0.937,0.205,21.9
+Pinehurst Branch,Subwatershed,1.818,0.3964,21.8
+Milkhouse Run,Subwatershed,0.267,0.0574,21.5
+Lower Beaverdam Creek,Subwatershed,0.13,0.0259,19.9
+Anacostia River / Suitland-Stickfoot,Subwatershed,0.037,0.0072,19.6
+Rock Creek,Subwatershed,0.255,0.0495,19.4
+Potomac River,Subwatershed,12.696,2.4465,19.3
+Bingham Run,Subwatershed,0.674,0.1292,19.1
+Anacostia River / Benning-ECap,Subwatershed,0.01,0.0018,17.4
+Rock Creek,Subwatershed,0.039,0.0066,17.2
+Rock Creek,Subwatershed,1.492,0.2366,15.9
+Rock Creek,Subwatershed,0.014,0.0021,14.5
+Anacostia River,Subwatershed,4.312,0.547,12.7
+Potomac River,Subwatershed,0.016,0.002,12.3
+Rock Creek,Subwatershed,0.01,0.0011,11.2
+Rock Creek,Subwatershed,0.005,0.0005,9.9
+Fort Dupont Tributary,Subwatershed,1.656,0.155,9.4
+Potomac River,Subwatershed,6.39,0.363,5.7
+Rock Creek,Subwatershed,0.094,0.0051,5.4
+Rock Creek,Subwatershed,0.068,0.0034,5.0
+Rock Creek,Subwatershed,4.0,0.1759,4.4
+Rock Creek,Subwatershed,0.008,0.0003,3.7
+Potomac River,Subwatershed,0.026,0.001,3.6
+Potomac River,Subwatershed,2.535,0.0799,3.2
+Rock Creek,Subwatershed,0.024,0.0006,2.5

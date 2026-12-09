@@ -7,35 +7,45 @@
 
 ## Project Status
 
-**Phase 1 Complete:** Data acquisition, exploratory analysis, and feasibility investigation.
+**Phase 1.5 Complete:** Data foundation audited, corrected, and extended.
 
-**Key findings:**
-- Washington DC is **40.9% impervious surface** (72.52 km² of 177.46 km²)
-- Three major drainage basins: Rock Creek, Anacostia River, Potomac direct drainage
-- 188 TMDL subwatersheds characterised with individual imperviousness estimates
-- 58,226 green infrastructure (BMP) installations documented
-- DOEE integrated flood model covers significantly more area than FEMA regulatory mapping
+**Key verified findings:**
+- Washington DC is **40.9% impervious surface** (72.52 km² of 177.46 km² total jurisdiction)
+- Anacostia watershed is most impervious (45.7%); Potomac direct drainage is least (36.6%)
+- FEMA Special Flood Hazard Area: **30.79 km²**; DOEE integrated 100-yr model: **51.16 km²**
+- 58,226 BMP records (majority trees and rain barrels)
+- 7 HUC-12 watershed units contain DC territory (all extend into MD/VA)
+
+**Phase 1 errors corrected:** Pre-clip area bug in flood and impervious analyses;
+FEMA area misreported (file size in MB confused with area in km²); flow direction
+encoding; subwatershed percentages exceeding 100%. See `docs/PHASE_1_AUDIT.md`.
 
 ## Repository Structure
 
 ```
 data/
   raw/          — Original downloaded datasets (not committed; see catalog)
+  interim/      — Analytical intermediates (hillshade, etc.)
   processed/    — Cleaned, reprojected, validated GeoPackages
-  exports/      — QGIS-ready and web-ready GeoPackages + summary tables
-  metadata/     — Acquisition log and dataset catalog
+  exports/      — QGIS-ready GeoPackages + summary tables
+  metadata/     — Acquisition log (48 entries) and dataset catalog
 notebooks/      — Jupyter notebooks (EDA, analysis documentation)
 src/
-  acquisition/  — Download scripts for DC GIS, USGS, and other sources
+  acquisition/  — DC GIS + USGS download scripts; HUC-12 processing
   inspection/   — Vector and raster inspection utilities
-  processing/   — Spatial processing helpers (CRS, clipping, zonal stats)
-  analysis/     — Thematic analysis modules
-  export/       — Export pipeline and dataset catalog management
+  processing/   — Spatial processing helpers (CRS, clip, zonal stats)
+  analysis/     — Watershed, impervious, flood, infrastructure, DEM analysis modules
+  export/       — Export pipeline and catalog management
 outputs/
   maps/         — Preliminary analytical maps
   tables/       — Summary statistics tables
-docs/           — Project documentation, QGIS guide, launch report
-qgis/           — QGIS project file (future)
+docs/           — Project documentation
+  PROJECT_LAUNCH_REPORT.md    — Current project status and verified findings
+  PHASE_1_AUDIT.md            — Independent audit of Phase 1 errors and corrections
+  dataset_catalog.md          — Full catalog of 48 datasets
+  HISTORICAL_HYDROLOGY_RESEARCH.md — Historical source investigation
+  QGIS_LEARNING_EXERCISE.md   — 10-exercise QGIS guide
+qgis/           — QGIS project (future)
 ```
 
 ## Setup
@@ -45,62 +55,85 @@ qgis/           — QGIS project file (future)
 conda env create -f environment.yml
 conda activate invisible-river
 
-# Option 2: pip
+# Option 2: pip into existing environment
 pip install -r requirements.txt
 ```
 
-The project uses Python 3.10 in the `dev` conda environment.
+The project uses Python 3.10. The active environment is `dev` in the local Anaconda installation.
 
 ## Reproducing the Analysis
 
 ```bash
-# 1. Acquire all DC GIS datasets
+# 1. Acquire DC GIS vector layers
 python -m src.acquisition.dc_gis_layers
 python -m src.acquisition.remaining_layers
 
-# 2. Run all analysis modules
+# 2. Process HUC-12 from the downloaded WBD GeoPackage
+python -m src.acquisition.process_huc12
+
+# 3. Run all analysis modules
 python run_analysis.py
 
-# 3. Build export packages
+# 4. Run DEM analysis (requires demaoi.tif; see manual downloads below)
+python -m src.analysis.dem_analysis
+
+# 5. Build export packages
 python -m src.export.prepare_exports
+
+# 6. Regenerate the dataset catalog
+python generate_catalog.py
 ```
 
-Download the USGS StreamStats rasters manually (see `docs/PROJECT_LAUNCH_REPORT.md`):
-- Flow accumulation (Cat.tif, 34 MB compressed): DOI 10.5066/P9AJLI3I
-- Flow direction (Fdr.tif, 408 MB compressed): DOI 10.5066/P9AJLI3I
-- 1-m LiDAR DEM (demaoi.tif, 1.52 GB compressed): DOI 10.5066/P9AJLI3I
+### Manual Downloads Required
+
+Two large files must be downloaded manually before some analyses run:
+
+| File | Size | URL | Local path |
+|---|---|---|---|
+| demaoi.tif (LiDAR DEM) | 7.28 GB | DOI [10.5066/P9AJLI3I](https://doi.org/10.5066/P9AJLI3I) | `data/raw/elevation/dem_tif/` |
+| WBD_02_HU2_GPKG.zip | 430 MB | [USGS TNM S3](https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/WBD/HU2/GPKG/WBD_02_HU2_GPKG.zip) | `data/raw/hydrology/WBD_02_HU2_GPKG/` |
+
+Both are present in the current working copy.
 
 ## Data Sources
 
 | Theme | Source | Key layers |
 |---|---|---|
-| Watersheds | DOEE / DC GIS | DC Watersheds, Subwatersheds |
+| Watersheds | DOEE / DC GIS | DC Watersheds, Subwatersheds (188 TMDL units) |
 | Hydrography | DC GIS / USGS NHDPlus HR | Streams, Waterbodies, NHD Flowlines |
-| Impervious Surfaces | DOEE / DC GIS | 2021, 2023, 2025 editions |
-| Stormwater Infrastructure | DOEE / DC GIS | CSS/MS4 areas, outfalls, storm drains, BMPs |
-| Flood Hazard | DC GIS / FEMA / DOEE | FEMA NFHL, DOEE Integrated Flood Model |
+| HUC Boundaries | USGS WBD (Region 02) | HUC-8, HUC-10, HUC-12 (7 DC units) |
+| Impervious Surfaces | DOEE / DC GIS | 2021, 2023, 2025 editions (249K–250K features) |
+| Stormwater Infrastructure | DOEE / DC GIS | CSS/MS4 areas, outfalls, storm drains, 58K BMPs |
+| Flood Hazard | DC GIS / FEMA / DOEE | FEMA NFHL + SFHA-filtered; DOEE integrated model |
 | Tree Canopy | DC GIS | By ward and ANC, 2015 & 2020 |
-| Terrain | USGS StreamStats | 1-m flow direction and accumulation |
-| HUC Boundaries | USGS WBD | HUC-8, HUC-10 |
-
-See `docs/PROJECT_LAUNCH_REPORT.md` for the complete dataset inventory and analysis findings.
+| Terrain | USGS StreamStats (DOI: 10.5066/P9AJLI3I) | 1-m LiDAR DEM, flow direction, flow accumulation |
+| Soil | DC GIS | Soil type by hydrologic group |
 
 ## Documents
 
-- [`docs/PROJECT_LAUNCH_REPORT.md`](docs/PROJECT_LAUNCH_REPORT.md) — Full project launch report
-- [`docs/QGIS_LEARNING_EXERCISE.md`](docs/QGIS_LEARNING_EXERCISE.md) — Hands-on QGIS exercises
-- [`docs/dataset_catalog.md`](docs/dataset_catalog.md) — Dataset inventory
+| Document | Location |
+|---|---|
+| Project status report | [`docs/PROJECT_LAUNCH_REPORT.md`](docs/PROJECT_LAUNCH_REPORT.md) |
+| Phase 1 audit | [`docs/PHASE_1_AUDIT.md`](docs/PHASE_1_AUDIT.md) |
+| Dataset catalog | [`docs/dataset_catalog.md`](docs/dataset_catalog.md) |
+| Historical hydrology research | [`docs/HISTORICAL_HYDROLOGY_RESEARCH.md`](docs/HISTORICAL_HYDROLOGY_RESEARCH.md) |
+| QGIS learning exercise | [`docs/QGIS_LEARNING_EXERCISE.md`](docs/QGIS_LEARNING_EXERCISE.md) |
+
+## Important Notes
+
+- **Do not use pre-existing area attribute columns after `gpd.clip()`** — always recalculate via `geometry.area` on the clipped GeoDataFrame.
+- **The FEMA floodplain layer covers all of DC** including Zone X (minimal hazard). Filter to `FLD_ZONE in ('A', 'AE')` for the Special Flood Hazard Area.
+- **Raw data files are excluded from Git** due to size (see `.gitignore`). Re-run the acquisition scripts to reproduce them.
+- **Do not connect to the PostgreSQL database** for this pipeline; it is not part of the current workflow.
 
 ## License
 
-Original written content, documentation, and visualizations are licensed under [CC BY 4.0](LICENSE.md).
-Source code is licensed separately under the [MIT License](LICENSE-CODE.md).
-Third-party data and materials are subject to their respective licenses and terms of use.
+Original written content, documentation, and visualisations: [CC BY 4.0](LICENSE.md).  
+Source code: [MIT License](LICENSE-CODE.md).  
+Third-party data subject to respective source licences.
 
 ## Author
 
 Bryan Johns, 2027  
-[bryan.johns@informedwanderer.com](mailto:bryan.johns@informedwanderer.com) | [LinkedIn](https://www.linkedin.com/in/b-johns/) | [GitHub](https://github.com/johbry17) | [Portfolio](https://informedwanderer.com)  
-— Fluent in Data. Fluent in Human.
-
+[bryan.johns@informedwanderer.com](mailto:bryan.johns@informedwanderer.com) | [LinkedIn](https://www.linkedin.com/in/b-johns/) | [GitHub](https://github.com/johbry17) | [Portfolio](https://informedwanderer.com)
 
